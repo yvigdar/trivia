@@ -20,6 +20,7 @@ while(True):
     i = input("Send to server: ")
     if(i == "Hello"):
         s.sendall(i.encode())
+        print(s.recv(5).decode())
     elif(i == "disconnect"):
         break
     else:
