@@ -93,7 +93,12 @@ void MagshMessageServer::clientHandler(const SOCKET client_socket)
 	try
 	{		
 		//sending hello
+		const char* SendingHello = "hello";
+		send(client_socket, SendingHello, 5, 0);
 
+		//recieving hello
+		char* RecievingHello;
+		recv(client_socket, RecievingHello, 5, 0);
 
 
 	}
