@@ -24,16 +24,6 @@ private:
 	void bindAndListen();
 	void acceptClient();
 	void clientHandler(const SOCKET client_socket);
-	void safeDeleteUser(const SOCKET id);
-
-	void handleReceivedMessages();
-	std::string getCurrentUser();
-	std::string getNextUser();
-	std::string get_user_name(const SOCKET id);
-	void addReceivedMessage(RecvMessage*);
-	static RecvMessage* build_receive_message(const SOCKET client_socket, const int msg_code);
-	std::string getAllUsernames();
-		
 	SOCKET _socket;
 	MagshChat _doc;
 
