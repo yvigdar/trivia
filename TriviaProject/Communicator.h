@@ -2,13 +2,11 @@
 
 #include <WinSock2.h>
 #include <Windows.h>
-#include <queue>
+#include "LoginRequestHandler.h"
 #include <map>
 #include <exception>
 #include <iostream>
 #include <thread>
-#include <mutex>
-#include <condition_variable>
 #include <fstream>
 #include <sstream>
 
@@ -21,7 +19,7 @@ public:
 	Communicator() = default;
 
 	//destructor
-	~Communicator() = default;
+	~Communicator();
 
 	//the function sets up the server
 	//input : void
@@ -40,14 +38,8 @@ private:
 	//output : void
 	void handleNewClient(SOCKET clientSocket);
 
-	SOCKET _serverSocket;
+	SOCKET m_serverSocket;
 
-	std::map<std::string, SOCKET> usernames;
-	std::queue<std::string> messages;
-	std::string allUsers;
-	std::mutex m1;
-	std::mutex m2;
-	std::mutex m3;
-	std::condition_variable c;
+	std::map<SOCKET, LoginRequestHandler> m_clients;
 };
 

@@ -1,11 +1,16 @@
 #include "Communicator.h"
 
 
+Communicator::~Communicator()
+{
+	closesocket(m_serverSocket);
+}
+
 void Communicator::bindAndListen()
 {
-	_serverSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+	m_serverSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
 
-	if (_serverSocket == INVALID_SOCKET)
+	if (m_serverSocket == INVALID_SOCKET)
 		throw std::exception(__FUNCTION__ " - socket");
 	struct sockaddr_in sa = { 0 };
 
@@ -14,11 +19,11 @@ void Communicator::bindAndListen()
 	sa.sin_addr.s_addr = INADDR_ANY;    // when there are few ip's for the machine. We will use always "INADDR_ANY"
 
 	// Connects between the socket and the configuration (port and etc..)
-	if (bind(_serverSocket, (struct sockaddr*)&sa, sizeof(sa)) == SOCKET_ERROR)
+	if (bind(m_serverSocket, (struct sockaddr*)&sa, sizeof(sa)) == SOCKET_ERROR)
 		throw std::exception(__FUNCTION__ " - bind");
 
 	// Start listening for incoming requests of clients
-	if (listen(_serverSocket, SOMAXCONN) == SOCKET_ERROR)
+	if (listen(m_serverSocket, SOMAXCONN) == SOCKET_ERROR)
 		throw std::exception(__FUNCTION__ " - listen");
 	std::cout << "Listening on port " << PORT << std::endl;
 
@@ -35,7 +40,7 @@ void Communicator::startHandleRequests()
 {
 	// this accepts the client and create a specific socket from server to this client
 	// the process will not continue until a client connects to the server
-	SOCKET client_socket = accept(_serverSocket, NULL, NULL);
+	SOCKET client_socket = accept(m_serverSocket, NULL, NULL);
 
 	if (client_socket == INVALID_SOCKET) {
 		throw std::exception(__FUNCTION__);
@@ -50,6 +55,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 {
 	try
 	{
+		m_clients.insert(std::make_pair(clientSocket, LoginRequestHandler()));
 		const char* message = "Hello";
 		int bytesSent = send(clientSocket, message, strlen(message), 0);
 		if (bytesSent == -1) {
