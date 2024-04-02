@@ -1,31 +1,37 @@
 #include "JsonRequestPacketDeserializer.h"
 
-LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(std::vector<unsigned char> buffer)
+LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(const std::vector<unsigned char>& buffer)
 {
-    LoginRequest request;
+    std::vector<unsigned char> jsonData = extractJsonData(buffer);
+    nlohmann::json jsonRequest = nlohmann::json::parse(jsonData.begin(), jsonData.end());
 
-    // Convert the buffer to a JSON object
-    nlohmann::json j = nlohmann::json::parse(buffer);
+    LoginRequest loginRequest;
+    loginRequest.username = jsonRequest["username"];
+    loginRequest.password = jsonRequest["password"];
 
-    // Extract the values from the JSON object
-    request.username = j.value("username", "");
-    request.password = j.value("password", "");
-
-    return request;
-
+    return loginRequest;
 }
 
-SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(std::vector<unsigned char> buffer)
+SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std::vector<unsigned char>& buffer)
 {
-    SignupRequest request;
+    std::vector<unsigned char> jsonData = extractJsonData(buffer);
+    nlohmann::json jsonRequest = nlohmann::json::parse(jsonData.begin(), jsonData.end());
 
-    // Convert the buffer to a JSON object
-    nlohmann::json j = nlohmann::json::parse(buffer);
+    SignupRequest signupRequest;
+    signupRequest.username = jsonRequest["username"];
+    signupRequest.password = jsonRequest["password"];
+    signupRequest.email = jsonRequest["email"];
 
-    // Extract the values from the JSON object
-    request.username = j.value("username", "");
-    request.password = j.value("password", "");
-    request.email = j.value("email", "");
+    return signupRequest;
+}
 
-    return request;
+std::vector<unsigned char> JsonRequestPacketDeserializer::extractJsonData(const std::vector<unsigned char>& buffer) 
+{
+    // Extract the message size
+    uint32_t messageSize = (buffer[1] << 24) | (buffer[2] << 16) | (buffer[3] << 8) | buffer[4];
+
+    // Extract the JSON data
+    std::vector<unsigned char> jsonData(buffer.begin() + 5, buffer.begin() + 5 + messageSize);
+
+    return jsonData;
 }
