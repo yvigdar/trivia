@@ -6,6 +6,10 @@
 
 class JsonRequestPacketDeserializer
 {
-	LoginRequest deserializeLoginRequest(std::vector<unsigned char> buffer);
-	SignupRequest deserializeSignupRequest(std::vector<unsigned char> buffer);
+public:
+	static LoginRequest deserializeLoginRequest(const std::vector<unsigned char>& buffer);
+	static SignupRequest deserializeSignupRequest(const std::vector<unsigned char>& buffer);
+
+private:
+	static std::vector<unsigned char> extractJsonData(const std::vector<unsigned char>& buffer);
 };
