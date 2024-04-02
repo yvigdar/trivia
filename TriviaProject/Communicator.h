@@ -28,6 +28,11 @@ public:
 
 
 private:
+	// the server socket
+	SOCKET m_serverSocket;
+	// a map that will connect the socket to the clients login requests
+	std::map<SOCKET, LoginRequestHandler> m_clients;
+
 	//the function creates a thread for every client that connects 
 	//input : void
 	//output : void
@@ -38,8 +43,5 @@ private:
 	//output : void
 	void handleNewClient(SOCKET clientSocket);
 
-	SOCKET m_serverSocket;
-
-	std::map<SOCKET, LoginRequestHandler> m_clients;
 };
 

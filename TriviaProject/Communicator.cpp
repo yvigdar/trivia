@@ -11,7 +11,9 @@ void Communicator::bindAndListen()
 	m_serverSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
 
 	if (m_serverSocket == INVALID_SOCKET)
-		throw std::exception(__FUNCTION__ " - socket");
+	{ 
+		throw std::exception("[ERROR] Could not start up socket");
+	}
 	struct sockaddr_in sa = { 0 };
 
 	sa.sin_port = htons(PORT); // port that server will listen for
@@ -20,18 +22,23 @@ void Communicator::bindAndListen()
 
 	// Connects between the socket and the configuration (port and etc..)
 	if (bind(m_serverSocket, (struct sockaddr*)&sa, sizeof(sa)) == SOCKET_ERROR)
-		throw std::exception(__FUNCTION__ " - bind");
+	{
+		throw std::exception("[ERROR] could not bind the server");
+	}
 
 	// Start listening for incoming requests of clients
 	if (listen(m_serverSocket, SOMAXCONN) == SOCKET_ERROR)
-		throw std::exception(__FUNCTION__ " - listen");
-	std::cout << "Listening on port " << PORT << std::endl;
+	{
+		throw std::exception("[ERROR] server listening failed");
+	}
+	
+	// std::cout << "Listening on port " << PORT << std::endl;
 
 	while (true)
 	{
-		// the main thread is only accepting clients 
+		// the thread is only accepting clients 
 		// and add then to the list of handlers
-		std::cout << "Waiting for client connection request" << std::endl;
+		//std::cout << "Waiting for client connection request" << std::endl;
 		startHandleRequests();
 	}
 }
@@ -40,40 +47,64 @@ void Communicator::startHandleRequests()
 {
 	// this accepts the client and create a specific socket from server to this client
 	// the process will not continue until a client connects to the server
-	SOCKET client_socket = accept(m_serverSocket, NULL, NULL);
+	SOCKET clientSocket = accept(m_serverSocket, NULL, NULL);
 
-	if (client_socket == INVALID_SOCKET) {
-		throw std::exception(__FUNCTION__);
+	if (clientSocket == INVALID_SOCKET)
+	{
+		throw std::exception("[ERROR] client cannot be accepted");
 	}
-	std::cout << "Client accepted. Server and client can speak" << std::endl;
 
+	//std::cout << "Client accepted. Server and client can speak" << std::endl;
+
+	// add the client to the map
+	auto result = m_clients.insert(std::make_pair(clientSocket, LoginRequestHandler()));
+	if (result.second)
+	{
+		throw std::exception("[ERROR] cannot insert to the map");
+	}
+	
 	// create a thread to handle the conversation with the client
-	std::thread(&Communicator::handleNewClient, this, client_socket).detach();
+	std::thread(&Communicator::handleNewClient, this, clientSocket).detach();
 }
 
 void Communicator::handleNewClient(SOCKET clientSocket)
 {
+	std::string message = "Hello";
 	try
 	{
-		m_clients.insert(std::make_pair(clientSocket, LoginRequestHandler()));
-		const char* message = "Hello";
-		int bytesSent = send(clientSocket, message, strlen(message), 0);
-		if (bytesSent == -1) {
-			throw std::exception(__FUNCTION__ " - send");
+		// sending the message
+		int bytesSent = send(clientSocket, const_cast<const char*>(message.c_str()), message.size(), 0);
+		if (bytesSent == -1)
+		{
+			throw std::exception("[ERROR] Message could not be sent");
 		}
 
-
-		char buffer[6] = { 0 };
+		// waiting for a response
+		char buffer[6] = { };
 		int bytesReceived = recv(clientSocket, buffer, 5, 0);
-		if (bytesReceived == -1) {
-			throw std::exception(__FUNCTION__ " - recv");
+		if (bytesReceived == -1)
+		{
+			throw std::exception("[ERROR] Message could not be recieved.");
 		}
+
+		// printing the message
+		std::cout << buffer << std::endl;
 	}
 	catch (const std::exception& e)
 	{
 		std::cout << "Error: " << e.what() << std::endl;
 	}
+
+	// removing the socket from the map
+	if (!m_clients.erase(clientSocket))
+	{
+		throw std::exception("[ERROR] failed to erase client socket from map\n");
+	}
+
+	// closing the socket
+	if (closesocket(clientSocket) == SOCKET_ERROR)
+	{
+		throw std::exception("[ERROR] failed to close socket");
+	}
+
 }
-
-
-
