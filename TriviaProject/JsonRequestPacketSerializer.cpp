@@ -5,10 +5,8 @@ std::vector<unsigned char> JsonRequestPacketSerializer::serializeResponse(LoginR
 {
     nlohmann::json j;
     j["status"] = lr.status;
-    
-    std::string data = j.dump();
-
-    return std::vector<unsigned char>(data.begin(), data.end());
+  
+    return jsonToMessage(j.dump(), 2);
 }
 
 std::vector<unsigned char> JsonRequestPacketSerializer::serializeResponse(SignupResponse lr)
@@ -16,9 +14,7 @@ std::vector<unsigned char> JsonRequestPacketSerializer::serializeResponse(Signup
     nlohmann::json j;
     j["status"] = lr.status;
 
-    std::string data = j.dump();
-
-    return std::vector<unsigned char>(data.begin(), data.end());
+    return jsonToMessage(j.dump(), 1);
 }
 
 std::vector<unsigned char> JsonRequestPacketSerializer::serializeResponse(ErrorResponse lr)
@@ -26,7 +22,17 @@ std::vector<unsigned char> JsonRequestPacketSerializer::serializeResponse(ErrorR
     nlohmann::json j;
     j["message"] = lr.message;
 
-    std::string data = j.dump();
+    return jsonToMessage(j.dump(), 0);
+}
 
-    return std::vector<unsigned char>(data.begin(), data.end());
+std::vector<unsigned char> JsonRequestPacketSerializer::jsonToMessage(std::string s, int code)
+{
+    std::vector<unsigned char> buffer;
+    nlohmann::json j = s.size();
+
+    buffer.push_back(code);
+    buffer.emplace_back(j.dump().begin(), j.dump().end());
+    buffer.emplace_back(s.begin(), s.end());
+    
+    return buffer;
 }
