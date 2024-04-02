@@ -27,7 +27,7 @@ SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std:
 
 std::vector<unsigned char> JsonRequestPacketDeserializer::extractJsonData(const std::vector<unsigned char>& buffer) 
 {
-    uint32_t messageSize = (buffer[1] << 24) | (buffer[2] << 16) | (buffer[3] << 8) | buffer[4];
+    uint32_t messageSize = (buffer[4] << 24) | (buffer[3] << 16) | (buffer[2] << 8) | buffer[1];
 
     std::vector<unsigned char> jsonData(buffer.begin() + 5, buffer.begin() + 5 + messageSize);
 

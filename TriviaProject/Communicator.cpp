@@ -94,6 +94,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 
         LoginRequest loginRequest;
         SignupRequest signupRequest;
+
 		LoginResponse loginResponse;
 		SignupResponse signupResponse;
 		ErrorResponse errorResponse;
@@ -102,11 +103,13 @@ void Communicator::handleNewClient(SOCKET clientSocket)
         if (requestBuffer[0] == 1)
         {
             loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestBuffer);
+			loginResponse.status = 1;
 			responseBuffer = JsonResponsePacketSerializer::serializeResponse(loginResponse);
         }
         else if (requestBuffer[0] == 2)
         {
             signupRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestBuffer);
+			signupResponse.status = 1;
 			responseBuffer = JsonResponsePacketSerializer::serializeResponse(signupResponse);
         }
 		else
