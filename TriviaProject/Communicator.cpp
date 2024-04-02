@@ -82,14 +82,16 @@ void Communicator::handleNewClient(SOCKET clientSocket)
         std::vector<unsigned char> requestBuffer;
         char buffer[1024];
         int bytesReceived;
-
+		
+		// get the request from the user
         do
         {
             bytesReceived = recv(clientSocket, buffer, sizeof(buffer), 0);
-            if (bytesReceived > 0)
+            if (bytesReceived > 0) // if we recieved bytes then add it into the vector
             {
                 requestBuffer.insert(requestBuffer.end(), buffer, buffer + bytesReceived);
             }
+			// continue looping as long as there are more bytes to read
         } while (bytesReceived == sizeof(buffer));
 
         LoginRequest loginRequest;
@@ -100,29 +102,34 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		ErrorResponse errorResponse;
 
 		std::vector<unsigned char> responseBuffer;
-        if (requestBuffer[0] == 1)
-        {
-            loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestBuffer);
+		
+		// check what request type it was so we can know what to expect and how to deserialize it
+		switch (requestBuffer[0])
+		{
+		case 1:
+			loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestBuffer);
 			loginResponse.status = 1;
 			responseBuffer = JsonResponsePacketSerializer::serializeResponse(loginResponse);
-        }
-        else if (requestBuffer[0] == 2)
-        {
-            signupRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestBuffer);
+			break;
+		case 2:
+			signupRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestBuffer);
 			signupResponse.status = 1;
 			responseBuffer = JsonResponsePacketSerializer::serializeResponse(signupResponse);
-        }
-		else
-		{
+			break;
+		default:
+			// if the operation type is invalid we respond with an error
 			errorResponse.message = "Invalid operation type";
 			responseBuffer = JsonResponsePacketSerializer::serializeResponse(errorResponse);
+			break;
 		}
 
+		// we send the reponse that we made
         send(clientSocket, reinterpret_cast<const char*>(responseBuffer.data()), responseBuffer.size(), 0);
-        closesocket(clientSocket);
+        closesocket(clientSocket); // closing the user socket
     }
     catch (const std::exception& e)
     {
+		// incase there is an error we close the socket
         std::cout << "Error: " << e.what() << std::endl;
         closesocket(clientSocket);
     }

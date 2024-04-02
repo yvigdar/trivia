@@ -71,10 +71,13 @@
     <ClInclude Include="ErrorResponse.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="DeserializerStructs.h">
+    <ClInclude Include="LoginRequest.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="JsonRequestPacketDeserializer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SignupRequest.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
