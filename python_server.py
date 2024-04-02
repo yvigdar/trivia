@@ -3,27 +3,41 @@ import socket
 HOST = "127.0.0.1"
 PORT = 40000
 
-# makes a socket for the client
+# Create a socket for the client
 try:
-    s = socket.socket(socket.AF_NET, socket.SOCK_STREAM)
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 except:
     print("Failed to create a socket")
+    exit(1)
 
-# tries to connect to the server
+# Connect to the server
 try:
-    s.connect((HOST, PORT))
+    conn_status = s.connect((HOST, PORT))
 except:
-    print("Failed to connect to the server")
+    print(f"Failed to connect to the server.")
+    s.close()
+    exit(1)
 
-# gets input from the user and sends it to the server
-while(True):
-    i = input("Send to server: ")
-    if(i == "Hello"):
-        s.sendall(i.encode())
-        print(s.recv(5).decode())
-    elif(i == "disconnect"):
-        break
-    else:
-        print("Invalid input please enter 'Hello' or 'disconnect'")
 
-s.close()
+# Recieve data from the server
+received_data = s.recv(5)
+if not received_data:
+    print("No data received from the server")
+    s.close()
+    exit(1)
+
+print(received_data.decode())
+
+# Send data to the server
+sent_bytes = s.sendall("Hello".encode())
+if sent_bytes == 0:
+    print("Failed to send data to the server")
+    s.close()
+    exit(1)
+
+# Close the socket
+try:
+    s.close()
+except OSError as e:
+    print(f"Failed to close the socket. Error: {e}")
+    exit(1)
