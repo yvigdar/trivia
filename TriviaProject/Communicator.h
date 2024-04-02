@@ -1,5 +1,4 @@
 #pragma once
-
 #include <WinSock2.h>
 #include <Windows.h>
 #include "LoginRequestHandler.h"
@@ -11,6 +10,7 @@
 #include <sstream>
 
 const int PORT = 40000;
+
 
 class Communicator
 {
