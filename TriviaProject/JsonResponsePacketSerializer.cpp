@@ -1,0 +1,46 @@
+#include "JsonRequestPacketSerializer.h"
+
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LoginResponse& lr) {
+    nlohmann::json jsonResponse =
+    {
+        {"status", lr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 1);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const SignupResponse& lr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", lr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 2);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const ErrorResponse& lr)
+{
+    nlohmann::json jsonResponse = {
+        {"message", lr.message}
+    };
+    return serializeResponse(jsonResponse.dump(), 0);
+   
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const std::string& jsonResponse, int code) {
+    std::vector<unsigned char> buffer;
+
+    // Adding the message code
+    buffer.push_back(code);
+
+    // Adding the size of the json response
+    uint32_t jsonSize = jsonResponse.size();
+    buffer.push_back((jsonSize >> 24) & 0xFF);
+    buffer.push_back((jsonSize >> 16) & 0xFF);
+    buffer.push_back((jsonSize >> 8) & 0xFF);
+    buffer.push_back(jsonSize & 0xFF);
+
+    // Adding the json response
+    buffer.insert(buffer.end(), jsonResponse.begin(), jsonResponse.end());
+
+    return buffer;
+}
