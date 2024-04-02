@@ -77,42 +77,50 @@ void Communicator::startHandleRequests()
 
 void Communicator::handleNewClient(SOCKET clientSocket)
 {
-	std::string message = "Hello";
-	try
-	{
-		// sending the message
-		int bytesSent = send(clientSocket, const_cast<const char*>(message.c_str()), message.size(), 0);
-		if (bytesSent == -1)
+    try
+    {
+        std::vector<unsigned char> requestBuffer;
+        char buffer[1024];
+        int bytesReceived;
+
+        do
+        {
+            bytesReceived = recv(clientSocket, buffer, sizeof(buffer), 0);
+            if (bytesReceived > 0)
+            {
+                requestBuffer.insert(requestBuffer.end(), buffer, buffer + bytesReceived);
+            }
+        } while (bytesReceived == sizeof(buffer));
+
+        LoginRequest loginRequest;
+        SignupRequest signupRequest;
+		LoginResponse loginResponse;
+		SignupResponse signupResponse;
+		ErrorResponse errorResponse;
+
+		std::vector<unsigned char> responseBuffer;
+        if (requestBuffer[0] == 1)
+        {
+            loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestBuffer);
+			responseBuffer = JsonResponsePacketSerializer::serializeResponse(loginResponse);
+        }
+        else if (requestBuffer[0] == 2)
+        {
+            signupRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestBuffer);
+			responseBuffer = JsonResponsePacketSerializer::serializeResponse(signupResponse);
+        }
+		else
 		{
-			throw std::exception("[ERROR] Message could not be sent");
+			errorResponse.message = "Invalid operation type";
+			responseBuffer = JsonResponsePacketSerializer::serializeResponse(errorResponse);
 		}
 
-		// waiting for a response
-		char buffer[6] = { };
-		int bytesReceived = recv(clientSocket, buffer, 5, 0);
-		if (bytesReceived == -1)
-		{
-			throw std::exception("[ERROR] Message could not be recieved.");
-		}
-
-		// printing the message
-		std::cout << buffer << std::endl;
-	}
-	catch (const std::exception& e)
-	{
-		std::cout << "Error: " << e.what() << std::endl;
-	}
-
-	// removing the socket from the map
-	if (!m_clients.erase(clientSocket))
-	{
-		throw std::exception("[ERROR] failed to erase client socket from map\n");
-	}
-
-	// closing the socket
-	if (closesocket(clientSocket) == SOCKET_ERROR)
-	{
-		throw std::exception("[ERROR] failed to close socket");
-	}
-
+        send(clientSocket, reinterpret_cast<const char*>(responseBuffer.data()), responseBuffer.size(), 0);
+        closesocket(clientSocket);
+    }
+    catch (const std::exception& e)
+    {
+        std::cout << "Error: " << e.what() << std::endl;
+        closesocket(clientSocket);
+    }
 }
