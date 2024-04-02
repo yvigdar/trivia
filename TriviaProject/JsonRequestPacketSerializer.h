@@ -5,13 +5,13 @@
 #include "json.hpp"
 #include <vector>
 
-class JsonRequestPacketSerializer
+class JsonResponsePacketSerializer
 {
 public:
-	static std::vector<unsigned char> serializeResponse(LoginResponse lr);
-	static std::vector<unsigned char> serializeResponse(SignupResponse lr);
-	static std::vector<unsigned char> serializeResponse(ErrorResponse lr);
+	static std::vector<unsigned char> serializeResponse(const LoginResponse& lr);
+	static std::vector<unsigned char> serializeResponse(const SignupResponse& lr);
+	static std::vector<unsigned char> serializeResponse(const ErrorResponse& lr);
 
 private:
-	static std::vector<unsigned char> jsonToMessage(std::string s, int code);
+	static std::vector<unsigned char> serializeResponse(const std::string& jsonResponse, int code);
 };
