@@ -2,15 +2,9 @@
 
 #include <string>
 
+// this struct will be used as a login request
 typedef struct LoginRequest
 {
 	std::string username;
 	std::string password;
 } LoginRequest;
-
-typedef struct SignupRequest
-{
-	std::string username;
-	std::string password;
-	std::string email;
-} SignupRequest;

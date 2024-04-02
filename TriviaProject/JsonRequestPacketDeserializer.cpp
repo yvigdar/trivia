@@ -2,9 +2,13 @@
 
 LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(const std::vector<unsigned char>& buffer)
 {
+    // extracting the data from the json
     std::vector<unsigned char> jsonData = extractJsonData(buffer);
+
+    // turning the json request string into a json object
     nlohmann::json jsonRequest = nlohmann::json::parse(jsonData.begin(), jsonData.end());
 
+    // using the json object to convert it to a LoginRequest type
     LoginRequest loginRequest;
     loginRequest.username = jsonRequest["username"];
     loginRequest.password = jsonRequest["password"];
@@ -14,9 +18,13 @@ LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(const std::v
 
 SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std::vector<unsigned char>& buffer)
 {
+    // extracting the data from the json
     std::vector<unsigned char> jsonData = extractJsonData(buffer);
+
+    // turning the json request string into a json object
     nlohmann::json jsonRequest = nlohmann::json::parse(jsonData.begin(), jsonData.end());
 
+    // using the json object to convert it to a SignupRequest type
     SignupRequest signupRequest;
     signupRequest.username = jsonRequest["username"];
     signupRequest.password = jsonRequest["password"];
@@ -27,11 +35,12 @@ SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std:
 
 std::vector<unsigned char> JsonRequestPacketDeserializer::extractJsonData(const std::vector<unsigned char>& buffer) 
 {
-    // Extract the message size
-    uint32_t messageSize = (buffer[1] << 24) | (buffer[2] << 16) | (buffer[3] << 8) | buffer[4];
+    // reading the starting 4 bytes from the vector to get the message size
+    int messageSize = (buffer[4] << 24) | (buffer[3] << 16) | (buffer[2] << 8) | buffer[1];
 
-    // Extract the JSON data
+    // using the message size to determine how long the rest of the json data is
     std::vector<unsigned char> jsonData(buffer.begin() + 5, buffer.begin() + 5 + messageSize);
 
+    // returning the json data
     return jsonData;
 }

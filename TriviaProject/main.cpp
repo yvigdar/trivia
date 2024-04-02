@@ -6,7 +6,10 @@
 
 int main()
 {
+	// initializing the WSA
 	WSAInitializer wsa;
+
+	// running the server
 	Server server;
 	server.run();
 
