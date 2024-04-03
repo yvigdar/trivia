@@ -10,7 +10,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo ri)
     RequestResult rr;
     if (isRequestRelevant(ri))
     {
-        if(ri.buffer[0] == 0)
+        if(ri.buffer[0] == 2)
         {
             LoginResponse loginResponse;
             loginResponse.status = 1;
