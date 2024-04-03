@@ -52,7 +52,7 @@ def main():
             'username': 'user1',
             'password': '1234'
         }
-        send_message(sock, 1, login_message)
+        send_message(sock, 2, login_message)
         receive_response(sock)
         
         # signup_message = {

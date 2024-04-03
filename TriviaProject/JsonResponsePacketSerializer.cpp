@@ -6,7 +6,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
     {
         {"status", lr.status}
     };
-    return serializeResponse(jsonResponse.dump(), 1);
+    return serializeResponse(jsonResponse.dump(), 2);
 }
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const SignupResponse& lr)
@@ -14,7 +14,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
     nlohmann::json jsonResponse = {
         {"status", lr.status}
     };
-    return serializeResponse(jsonResponse.dump(), 2);
+    return serializeResponse(jsonResponse.dump(), 1);
 }
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const ErrorResponse& lr)
