@@ -65,7 +65,7 @@ void Communicator::startHandleRequests()
 	//std::cout << "Client accepted. Server and client can speak" << std::endl;
 
 	// add the client to the map
-	auto result = m_clients.insert(std::make_pair(clientSocket, LoginRequestHandler()));
+	auto result = m_clients.insert(std::make_pair(clientSocket, new LoginRequestHandler()));
 	if (!result.second)
 	{
 		throw std::exception("[ERROR] cannot insert to the map");
@@ -77,55 +77,43 @@ void Communicator::startHandleRequests()
 
 void Communicator::handleNewClient(SOCKET clientSocket)
 {
-    try
-    {
-        std::vector<unsigned char> requestBuffer;
-        char buffer[1024];
-        int bytesReceived;
-		
+	try
+	{
+		std::vector<unsigned char> requestBuffer;
+		char buffer[1024];
+		int bytesReceived;
+
 		// get the request from the user
-        do
-        {
-            bytesReceived = recv(clientSocket, buffer, sizeof(buffer), 0);
-            if (bytesReceived > 0) // if we recieved bytes then add it into the vector
-            {
-                requestBuffer.insert(requestBuffer.end(), buffer, buffer + bytesReceived);
-            }
-			// continue looping as long as there are more bytes to read
-        } while (bytesReceived == sizeof(buffer));
-
-        LoginRequest loginRequest;
-        SignupRequest signupRequest;
-
-		LoginResponse loginResponse;
-		SignupResponse signupResponse;
-		ErrorResponse errorResponse;
-
-		std::vector<unsigned char> responseBuffer;
-		
-		// check what request type it was so we can know what to expect and how to deserialize it
-		switch (requestBuffer[0])
+		do
 		{
-		case 1:
-			loginRequest = JsonRequestPacketDeserializer::deserializeLoginRequest(requestBuffer);
-			loginResponse.status = 1;
-			responseBuffer = JsonResponsePacketSerializer::serializeResponse(loginResponse);
-			break;
-		case 2:
-			signupRequest = JsonRequestPacketDeserializer::deserializeSignupRequest(requestBuffer);
-			signupResponse.status = 1;
-			responseBuffer = JsonResponsePacketSerializer::serializeResponse(signupResponse);
-			break;
-		default:
-			// if the operation type is invalid we respond with an error
-			errorResponse.message = "Invalid operation type";
-			responseBuffer = JsonResponsePacketSerializer::serializeResponse(errorResponse);
-			break;
-		}
+			bytesReceived = recv(clientSocket, buffer, sizeof(buffer), 0);
+			if (bytesReceived > 0) // if we recieved bytes then add it into the vector
+			{
+				requestBuffer.insert(requestBuffer.end(), buffer, buffer + bytesReceived);
+			}
+			// continue looping as long as there are more bytes to read
+		} while (bytesReceived == sizeof(buffer));
 
-		// we send the reponse that we made
-        send(clientSocket, reinterpret_cast<const char*>(responseBuffer.data()), responseBuffer.size(), 0);
-        closesocket(clientSocket); // closing the user socket
+		RequestInfo ri;
+		ri.buffer = requestBuffer;
+		ri.RequestId = 1;
+		ri.receivalTime = std::time(nullptr);
+
+		auto it = m_clients.find(clientSocket);
+
+		RequestResult rr = it->second->handleRequest(ri);
+		std::vector<unsigned char> responseBuffer = rr.response;
+
+		int sendResult = send(clientSocket, reinterpret_cast<const char*>(responseBuffer.data()), responseBuffer.size(), 0);
+		if (sendResult == SOCKET_ERROR)
+		{
+			throw std::exception("failed to send");
+		}
+		int result = closesocket(clientSocket);
+		if (result == SOCKET_ERROR) 
+		{
+			throw std::exception("failed to close socket");
+		}
     }
     catch (const std::exception& e)
     {
