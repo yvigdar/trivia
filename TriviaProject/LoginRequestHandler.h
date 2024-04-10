@@ -3,6 +3,6 @@
 #include "JsonResponsePacketSerializer.h"
 class LoginRequestHandler : public IRequestHandler
 {
-	bool isRequestRelevant(RequestInfo ri) override;
-	RequestResult handleRequest(RequestInfo ri) override;
+	virtual bool isRequestRelevant(RequestInfo ri) override;
+	virtual RequestResult handleRequest(RequestInfo ri) override;
 };
