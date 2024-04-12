@@ -1,6 +1,10 @@
 #include "Communicator.h"
 
 
+Communicator::Communicator(RequestHandleFactory rhf) : m_handleFactory(rhf)
+{
+}
+
 Communicator::~Communicator()
 {
 	closesocket(m_serverSocket);
@@ -65,7 +69,7 @@ void Communicator::startHandleRequests()
 	//std::cout << "Client accepted. Server and client can speak" << std::endl;
 
 	// add the client to the map
-	auto result = m_clients.insert(std::make_pair(clientSocket, new LoginRequestHandler()));
+	auto result = m_clients.insert(std::make_pair(clientSocket, m_handleFactory.createLoginRequestHandler()));
 	if (!result.second)
 	{
 		throw std::exception("[ERROR] cannot insert to the map");
@@ -93,6 +97,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			}
 			// continue looping as long as there are more bytes to read
 		} while (bytesReceived == sizeof(buffer));
+
 
 		RequestInfo ri;
 		ri.buffer = requestBuffer;
