@@ -10,6 +10,7 @@
 #include <sstream>
 #include "JsonResponsePacketSerializer.h"
 #include "JsonRequestPacketDeserializer.h"
+#include "RequestHandleFactory.h"
 const int PORT = 40000;
 
 
@@ -17,7 +18,7 @@ class Communicator
 {
 public:
 	//constructor
-	Communicator() = default;
+	Communicator(RequestHandleFactory rhf);
 
 	//destructor
 	~Communicator();
@@ -33,6 +34,8 @@ private:
 	SOCKET m_serverSocket;
 	// a map that will connect the socket to the clients login requests
 	std::map<SOCKET, IRequestHandler*> m_clients;
+	// creating login requests
+	RequestHandleFactory& m_handleFactory;
 
 	//the function creates a thread for every client that connects 
 	//input : void

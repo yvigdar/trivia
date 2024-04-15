@@ -2,6 +2,7 @@
 
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LoginResponse& lr) {
+    // serializes the response
     nlohmann::json jsonResponse =
     {
         {"status", lr.status}
@@ -11,6 +12,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const SignupResponse& lr)
 {
+    // serializes the response
     nlohmann::json jsonResponse = {
         {"status", lr.status}
     };
@@ -19,6 +21,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const ErrorResponse& lr)
 {
+    // serializes the response
     nlohmann::json jsonResponse = {
         {"message", lr.message}
     };

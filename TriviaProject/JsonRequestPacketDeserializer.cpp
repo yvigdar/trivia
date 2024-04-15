@@ -29,7 +29,6 @@ SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std:
     signupRequest.username = jsonRequest["username"];
     signupRequest.password = jsonRequest["password"];
     signupRequest.email = jsonRequest["email"];
-
     return signupRequest;
 }
 

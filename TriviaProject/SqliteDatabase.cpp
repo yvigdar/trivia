@@ -1,6 +1,6 @@
 #include "SqliteDatabase.h"
 
-bool SqliteDatabase::open()
+bool SqliteDatabase::openDatabase()
 {
 	std::string dbFileName = DATABASE_FILENAME;
 
@@ -25,7 +25,7 @@ bool SqliteDatabase::open()
 
 }
 
-bool SqliteDatabase::close()
+bool SqliteDatabase::closeDatabase()
 {
 	// if the db is open close it
 	if (db)
@@ -40,7 +40,7 @@ bool SqliteDatabase::close()
 int SqliteDatabase::doesUserExist(std::string username)
 {
 	int found = 0;
-	std::string sqlStatement = "SELECT * FROM USERS WHERE NAME = " + username + " LIMIT 1;";
+	std::string sqlStatement = "SELECT COUNT(*) FROM USERS WHERE NAME = '" + username + "' LIMIT 1;";
 	
 	char* errMessage;
 	int res = sqlite3_exec(db, sqlStatement.c_str(), callbackInt, &found, &errMessage);
@@ -56,7 +56,7 @@ int SqliteDatabase::doesUserExist(std::string username)
 int SqliteDatabase::doesPasswordMatch(std::string username, std::string password)
 {
 	int found = 0;
-	std::string sqlStatement = "SELECT * FROM USERS WHERE NAME = " + username + " AND PASSWORD = " + password + " LIMIT 1;";
+	std::string sqlStatement = "SELECT COUNT(*) FROM USERS WHERE NAME = '" + username + "' AND PASSWORD = " + password + " LIMIT 1;";
 
 	char* errMessage;
 	int res = sqlite3_exec(db, sqlStatement.c_str(), callbackInt, &found, &errMessage);
@@ -65,7 +65,6 @@ int SqliteDatabase::doesPasswordMatch(std::string username, std::string password
 		std::cout << errMessage << std::endl;
 		return 0;
 	}
-
 	return found;
 }
 
@@ -78,10 +77,7 @@ int SqliteDatabase::addNewUser(std::string username, std::string password, std::
 
 int SqliteDatabase::callbackInt(void* data, int argc, char** argv, char** azColName)
 {
-	if (argc > 0)
-	{
-		(*(int*)data)++;
-	}
+	*(int*)data = std::stoi(argv[0]);
 	return 0;
 }
 
