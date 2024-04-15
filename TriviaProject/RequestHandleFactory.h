@@ -2,8 +2,9 @@
 #include <iostream>
 #include "LoginManager.h"
 #include "IDatabase.h"
-#include "LoginRequestHandler.h"
 #include "MenuRequestHandler.h"
+
+class LoginRequestHandler;
 
 class RequestHandleFactory
 {

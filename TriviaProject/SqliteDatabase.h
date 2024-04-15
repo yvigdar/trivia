@@ -2,6 +2,7 @@
 #include "IDatabase.h"
 #include "sqlite3.h"
 #include <io.h>
+#include <string>
 
 #define DATABASE_FILENAME "database.db"
 
@@ -9,9 +10,9 @@ class SqliteDatabase : public IDatabase
 {
 public:
 	// opens the database
-	virtual bool open() override;
+	virtual bool openDatabase() override;
 	// closes the database
-	virtual bool close() override;
+	virtual bool closeDatabase() override;
 
 	// checks if the user exists
 	virtual int doesUserExist(std::string username) override;

@@ -135,7 +135,6 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		{
 			throw std::exception("failed to send");
 		}
-
 		// closes the socket
 		int result = closesocket(clientSocket);
 		if (result == SOCKET_ERROR) // makes sure it closes

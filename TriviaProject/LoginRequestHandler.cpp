@@ -45,7 +45,6 @@ RequestResult LoginRequestHandler::login(RequestInfo ri)
     LoginResponse loginResponse;
     loginResponse.status = 1;
     rr.response = JsonResponsePacketSerializer::serializeResponse(loginResponse);
-
     // actually handles the response by deserializing it and adding it to the database and login manager
     LoginRequest lr = JsonRequestPacketDeserializer::deserializeLoginRequest(ri.buffer);
     if (m_handleFactory.getLoginManager().login(lr.username, lr.password))

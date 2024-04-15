@@ -2,12 +2,13 @@
 
 Server::Server() : m_database(new SqliteDatabase()), m_handleFactory(new RequestHandleFactory(LoginManager(m_database), m_database)), communicator(*m_handleFactory)
 {
+	m_database->openDatabase();
 }
 
 Server::~Server()
 {
 	// closes the database and removes all instances
-	m_database->close();
+	m_database->closeDatabase();
 	delete m_database;
 	delete m_handleFactory;
 }
