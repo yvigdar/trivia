@@ -5,10 +5,18 @@ RequestHandleFactory::RequestHandleFactory(LoginManager lm, IDatabase* db) : m_l
 
 LoginRequestHandler* RequestHandleFactory::createLoginRequestHandler()
 {
+    // creates a login request handler
     return new LoginRequestHandler(*this);
+}
+
+MenuRequestHandler* RequestHandleFactory::createMenuRequestHandler()
+{
+    // creates a menu request handler
+    return new MenuRequestHandler();
 }
 
 LoginManager& RequestHandleFactory::getLoginManager()
 {
+    // returns the login manager
     return m_loginManager;
 }

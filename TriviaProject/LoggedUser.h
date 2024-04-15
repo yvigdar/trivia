@@ -6,5 +6,7 @@ private:
 	std::string m_username;
 public:
 	LoggedUser(std::string username);
+	
+	// a function to get the username
 	std::string getUsername() const;
 };

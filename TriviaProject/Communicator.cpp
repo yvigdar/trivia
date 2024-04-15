@@ -7,6 +7,12 @@ Communicator::Communicator(RequestHandleFactory rhf) : m_handleFactory(rhf)
 
 Communicator::~Communicator()
 {
+	// closes the client sockets and deletes all the handlers
+	for (auto& client : m_clients)
+	{
+		closesocket(client.first);
+		delete client.second;
+	}
 	closesocket(m_serverSocket);
 }
 
@@ -16,11 +22,12 @@ void Communicator::bindAndListen()
 	{
 		m_serverSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
 
-
+		// checks if the socket is valid
 		if (m_serverSocket == INVALID_SOCKET)
 		{
 			throw std::exception("[ERROR] Could not start up socket");
 		}
+
 		struct sockaddr_in sa = { 0 };
 
 		sa.sin_port = htons(PORT); // port that server will listen for
@@ -104,18 +111,34 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 		ri.RequestId = 1;
 		ri.receivalTime = std::time(nullptr);
 
+		// finds the user in the clients
 		auto it = m_clients.find(clientSocket);
+		if (it == m_clients.end())
+		{
+			throw std::exception("Couldn't find client in map.");
+		}
 
+		// handles the request of the user
 		RequestResult rr = it->second->handleRequest(ri);
 		std::vector<unsigned char> responseBuffer = rr.response;
 
+		// deletes the previous handle and sets a new one
+		if (it->second != nullptr)
+		{
+			delete it->second;
+		}
+		m_clients[clientSocket] = rr.newHandler;
+		
+		// sends the user request
 		int sendResult = send(clientSocket, reinterpret_cast<const char*>(responseBuffer.data()), responseBuffer.size(), 0);
-		if (sendResult == SOCKET_ERROR)
+		if (sendResult == SOCKET_ERROR) // checks if there was an error
 		{
 			throw std::exception("failed to send");
 		}
+
+		// closes the socket
 		int result = closesocket(clientSocket);
-		if (result == SOCKET_ERROR) 
+		if (result == SOCKET_ERROR) // makes sure it closes
 		{
 			throw std::exception("failed to close socket");
 		}
@@ -124,6 +147,6 @@ void Communicator::handleNewClient(SOCKET clientSocket)
     {
 		// incase there is an error we close the socket
         std::cout << "Error: " << e.what() << std::endl;
-        closesocket(clientSocket);
+        closesocket(clientSocket); // closes socket
     }
 }

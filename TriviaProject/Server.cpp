@@ -4,6 +4,14 @@ Server::Server() : m_database(new SqliteDatabase()), m_handleFactory(new Request
 {
 }
 
+Server::~Server()
+{
+	// closes the database and removes all instances
+	m_database->close();
+	delete m_database;
+	delete m_handleFactory;
+}
+
 void Server::run()
 {
 	// thread for accepting clients
