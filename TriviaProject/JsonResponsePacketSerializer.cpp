@@ -29,6 +29,22 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
    
 }
 
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LogoutResponse& lr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", lr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 3);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LogoutResponse& lr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", lr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 3);
+}
+
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const std::string& jsonResponse, int code) {
     std::vector<unsigned char> buffer;
 
