@@ -69,6 +69,9 @@
     <ClCompile Include="LoginResponse.h">
       <Filter>Header Files\ResponseStructs</Filter>
     </ClCompile>
+    <ClCompile Include="Question.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IRequestHandler.h">
@@ -160,6 +163,9 @@
     </ClInclude>
     <ClInclude Include="ErrorResponse.h">
       <Filter>Header Files\ResponseStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="Question.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
