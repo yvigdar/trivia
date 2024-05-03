@@ -1,0 +1,37 @@
+#include "Room.h"
+
+Room::Room(RoomData metadata) : m_metadata(metadata)
+{ }
+
+void Room::addUser(LoggedUser user)
+{
+	auto it = std::find(m_users.begin(), m_users.end(), user);
+	if (it == m_users.end())
+	{
+		m_users.push_back(user);
+	}
+}
+
+void Room::removeUser(LoggedUser user)
+{
+	auto it = std::find(m_users.begin(), m_users.end(), user);
+	if (it != m_users.end())
+	{
+		m_users.erase(it);
+	}
+}
+
+RoomData Room::getRoomData() const
+{
+	return m_metadata;
+}
+
+std::vector<std::string> Room::getAllUsers() const
+{
+	std::vector<std::string> retVector;
+	for (const LoggedUser& item : m_users)
+	{
+		retVector.push_back(item.getUsername());
+	}
+	return retVector;
+}

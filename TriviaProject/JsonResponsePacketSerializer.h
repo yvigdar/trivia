@@ -2,6 +2,13 @@
 #include "LoginResponse.h"
 #include "SignupResponse.h"
 #include "ErrorResponse.h"
+#include "LogoutResponse.h"
+#include "GetRoomsResponse.h"
+#include "GetPlayersInRoomResponse.h"
+#include "JoinRoomResponse.h"
+#include "CreateRoomResponse.h"
+#include "GetHighScoreResponse.h"
+#include "GetPersonalStatsResponse.h"
 #include "json.hpp"
 #include <vector>
 
@@ -13,6 +20,8 @@ public:
 	static std::vector<unsigned char> serializeResponse(const LoginResponse& lr);
 	static std::vector<unsigned char> serializeResponse(const SignupResponse& lr);
 	static std::vector<unsigned char> serializeResponse(const ErrorResponse& lr);
+
+	static std::vector<unsigned char> serializeResponse(const LogoutResponse& lr);
 
 private:
 	// this will take a json string and will add the protocol code and the length in the start
