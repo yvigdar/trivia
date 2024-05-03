@@ -49,7 +49,7 @@ def main():
         print(f"Connected to server at {IP}:{PORT}")
         
         login_message = {
-            'username': 'user1',
+            'username': 'user2',
             'password': '1234'
         }
         send_message(sock, 2, login_message)
@@ -58,9 +58,9 @@ def main():
         # signup_message = {
         #     'username': 'user1',
         #     'password': '1234',
-        #     'mail': 'user1@gmail.com'
+        #     'email': 'user1@gmail.com'
         # }
-        # send_message(sock, 2, signup_message)
+        # send_message(sock, 1, signup_message)
         # receive_response(sock)
         
     except socket.error as e:
