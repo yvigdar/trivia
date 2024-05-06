@@ -37,12 +37,56 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
     return serializeResponse(jsonResponse.dump(), 3);
 }
 
-std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LogoutResponse& lr)
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetRoomsResponse& grs)
+{
+    std::string allNames;
+    for (const auto& room : grs.rooms) {
+        allNames += room.name + " ";
+    }
+    nlohmann::json jsonResponse = {
+         {"rooms", allNames}
+    };
+    return serializeResponse(jsonResponse.dump(), 4);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPlayersInRoomResponse& gpirr)
 {
     nlohmann::json jsonResponse = {
-        {"status", lr.status}
+         {"players", std::string(gpirr.players.begin(), gpirr.players.end())}
     };
-    return serializeResponse(jsonResponse.dump(), 3);
+    return serializeResponse(jsonResponse.dump(), 5);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const JoinRoomResponse& jrr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", jrr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 6);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const CreateRoomResponse& crr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", crr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 7);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetHighScoreResponse& ghsr)
+{
+    nlohmann::json jsonResponse = {
+         {"highScores", std::string(ghsr.statistics.begin(), ghsr.statistics.end())}
+    };
+    return serializeResponse(jsonResponse.dump(), 8);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPersonalStatsResponse& gpsr)
+{
+    nlohmann::json jsonResponse = {
+         {"userStatistics", std::string(gpsr.statistics.begin(), gpsr.statistics.end())}
+    };
+    return serializeResponse(jsonResponse.dump(), 9);
 }
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const std::string& jsonResponse, int code) {

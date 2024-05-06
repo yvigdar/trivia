@@ -147,11 +147,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Communicator.h" />
+    <ClInclude Include="CreateRoomRequest.h" />
     <ClInclude Include="CreateRoomResponse.h" />
     <ClInclude Include="GetHighScoreResponse.h" />
     <ClInclude Include="GetPersonalStatsResponse.h" />
+    <ClInclude Include="GetPlayersInRoomRequest.h" />
     <ClInclude Include="GetPlayersInRoomResponse.h" />
     <ClInclude Include="GetRoomsResponse.h" />
+    <ClInclude Include="JoinRoomRequest.h" />
     <ClInclude Include="JoinRoomResponse.h" />
     <ClInclude Include="LoggedUser.h" />
     <ClInclude Include="LoginManager.h" />

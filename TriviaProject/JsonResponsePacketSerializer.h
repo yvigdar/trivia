@@ -22,6 +22,12 @@ public:
 	static std::vector<unsigned char> serializeResponse(const ErrorResponse& lr);
 
 	static std::vector<unsigned char> serializeResponse(const LogoutResponse& lr);
+	static std::vector<unsigned char> serializeResponse(const GetRoomsResponse& grs);
+	static std::vector<unsigned char> serializeResponse(const GetPlayersInRoomResponse& gpirr);
+	static std::vector<unsigned char> serializeResponse(const JoinRoomResponse& jrr);
+	static std::vector<unsigned char> serializeResponse(const CreateRoomResponse& crr);
+	static std::vector<unsigned char> serializeResponse(const GetHighScoreResponse& ghsr);
+	static std::vector<unsigned char> serializeResponse(const GetPersonalStatsResponse& gpsr);
 
 private:
 	// this will take a json string and will add the protocol code and the length in the start

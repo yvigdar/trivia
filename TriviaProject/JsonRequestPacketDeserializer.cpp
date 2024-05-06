@@ -32,6 +32,45 @@ SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(const std:
     return signupRequest;
 }
 
+CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(const std::vector<unsigned char>& buffer)
+{
+    // extracting the data from the json
+    std::vector<unsigned char> jsonData = extractJsonData(buffer);
+
+    // turning the json request string into a json object
+    nlohmann::json jsonRequest = nlohmann::json::parse(jsonData.begin(), jsonData.end());
+
+    CreateRoomRequest createRoomRequest;
+    createRoomRequest.roomName = jsonRequest["roomName"];
+    createRoomRequest.maxUsers = jsonRequest["maxUsers"];
+    createRoomRequest.answerTimeout = jsonRequest["answerTimeout"];
+    createRoomRequest.questionCount = jsonRequest["questionCount"];
+}
+
+JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(const std::vector<unsigned char>& buffer)
+{
+    // extracting the data from the json
+    std::vector<unsigned char> jsonData = extractJsonData(buffer);
+
+    // turning the json request string into a json object
+    nlohmann::json jsonRequest = nlohmann::json::parse(jsonData.begin(), jsonData.end());
+
+    JoinRoomRequest joinRoomRequest;
+    joinRoomRequest.roomId = jsonRequest["roomId"];
+}
+
+GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersInRoomRequest(const std::vector<unsigned char>& buffer)
+{
+    // extracting the data from the json
+    std::vector<unsigned char> jsonData = extractJsonData(buffer);
+
+    // turning the json request string into a json object
+    nlohmann::json jsonRequest = nlohmann::json::parse(jsonData.begin(), jsonData.end());
+
+    GetPlayersInRoomRequest getPlayersInRoomRequest;
+    getPlayersInRoomRequest.roomId = jsonRequest["roomId"];
+}
+
 std::vector<unsigned char> JsonRequestPacketDeserializer::extractJsonData(const std::vector<unsigned char>& buffer) 
 {
     // reading the starting 4 bytes from the vector to get the message size
