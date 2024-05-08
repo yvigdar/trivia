@@ -2,6 +2,8 @@
 #include "IRequestHandler.h"
 #include "LoggedUser.h"
 #include "RequestHandleFactory.h"
+#include "JsonResponsePacketSerializer.h"
+#include "JsonRequestPacketDeserializer.h"
 
 class MenuRequestHandler : public IRequestHandler
 {
@@ -17,4 +19,12 @@ private:
 	RequestHandleFactory& m_handleFactory;
 
 	LoggedUser m_user;
+
+	RequestResult signout(RequestInfo ri);
+	RequestResult getRooms(RequestInfo ri) const;
+	RequestResult getPlayersInRoom(RequestInfo ri) const;
+	RequestResult getPersonalStats(RequestInfo ri) const;
+	RequestResult getHighScore(RequestInfo ri) const;
+	RequestResult joinRoom(RequestInfo ri);
+	RequestResult createRoom(RequestInfo ri);
 };
