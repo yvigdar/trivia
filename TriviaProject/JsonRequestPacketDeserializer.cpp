@@ -45,6 +45,7 @@ CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(co
     createRoomRequest.maxUsers = jsonRequest["maxUsers"];
     createRoomRequest.answerTimeout = jsonRequest["answerTimeout"];
     createRoomRequest.questionCount = jsonRequest["questionCount"];
+    return createRoomRequest;
 }
 
 JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(const std::vector<unsigned char>& buffer)
@@ -57,6 +58,7 @@ JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(const 
 
     JoinRoomRequest joinRoomRequest;
     joinRoomRequest.roomId = jsonRequest["roomId"];
+    return joinRoomRequest;
 }
 
 GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersInRoomRequest(const std::vector<unsigned char>& buffer)
@@ -69,6 +71,7 @@ GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersInRo
 
     GetPlayersInRoomRequest getPlayersInRoomRequest;
     getPlayersInRoomRequest.roomId = jsonRequest["roomId"];
+    return getPlayersInRoomRequest;
 }
 
 std::vector<unsigned char> JsonRequestPacketDeserializer::extractJsonData(const std::vector<unsigned char>& buffer) 

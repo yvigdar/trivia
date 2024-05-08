@@ -50,7 +50,7 @@ RequestResult LoginRequestHandler::login(RequestInfo ri)
     if (m_handleFactory.getLoginManager().login(lr.username, lr.password))
     {
         // creates a new menu handler
-        rr.newHandler = m_handleFactory.createMenuRequestHandler(m_handleFactory, LoggedUser(lr.username));
+        rr.newHandler = m_handleFactory.createMenuRequestHandler(LoggedUser(lr.username));
     }
     else
     {
@@ -76,7 +76,7 @@ RequestResult LoginRequestHandler::signup(RequestInfo ri)
     if (m_handleFactory.getLoginManager().signup(sr.username, sr.password, sr.email))
     {
         // creates a menu request handler
-        rr.newHandler = m_handleFactory.createMenuRequestHandler(m_handleFactory, LoggedUser(lr.username));
+        rr.newHandler = m_handleFactory.createMenuRequestHandler(LoggedUser(sr.username));
     }
     else
     {
