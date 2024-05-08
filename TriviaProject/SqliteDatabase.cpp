@@ -136,6 +136,48 @@ int SqliteDatabase::getNumOfCorrectAnswers(std::string name)
 	return num;
 }
 
+int SqliteDatabase::getPlayerScore(std::string name)
+{
+	int num = -1;
+	std::string getNum = "SELECT SCORE FROM STATISTICS WHERE NAME = '" + name + "';";
+	char* errMessage = nullptr;
+	int res = sqlite3_exec(db, getNum.c_str(), callbackInt, &num, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		std::cerr << "SQL error: " << errMessage << std::endl;
+		sqlite3_free(errMessage);
+	}
+	return num;
+}
+
+std::vector<std::string> SqliteDatabase::getHighScores()
+{
+	std::vector<std::string> scores;
+	std::string getNum = "SELECT SCORE FROM STATISTICS ORDER BY SCORE DESC LIMIT 5;";
+	char* errMessage = nullptr;
+	int res = sqlite3_exec(db, getNum.c_str(), callbackScores, &scores, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		std::cerr << "SQL error: " << errMessage << std::endl;
+		sqlite3_free(errMessage);
+	}
+	return scores;
+}
+
+int SqliteDatabase::getNumOfPlayerGames(std::string name)
+{
+	int num = -1;
+	std::string getNum = "SELECT GAMES_PLAYED FROM STATISTICS WHERE NAME = '" + name + "';";
+	char* errMessage = nullptr;
+	int res = sqlite3_exec(db, getNum.c_str(), callbackInt, &num, &errMessage);
+	if (res != SQLITE_OK)
+	{
+		std::cerr << "SQL error: " << errMessage << std::endl;
+		sqlite3_free(errMessage);
+	}
+	return num;
+}
+
 int SqliteDatabase::callbackInt(void* data, int argc, char** argv, char** azColName)
 {
 	*(int*)data = std::stoi(argv[0]);
@@ -147,23 +189,33 @@ int SqliteDatabase::callbackQuestions(void* data, int argc, char** argv, char** 
 	std::list<Question>* questions = (std::list<Question>*)data;
 	std::string question;
 	std::vector<std::string> answers;
-	int id;
+	int id = 0;
 	for (int i = 0; i < argc; i++)
 	{
 		if (std::string(azColName[i]) == "QUESTION")
 		{
-			question = argv[i];
+			question = std::string(argv[i]);
 		}
 		else if (std::string(azColName[i]) == "POSS_ANS1" || std::string(azColName[i]) == "POSS_ANS2" || std::string(azColName[i]) == "POSS_ANS3" || std::string(azColName[i]) == "POSS_ANS4")
 		{
-			answers.push_back(argv[i]);
+			answers.push_back(std::string(argv[i]));
 		}
 		else if (std::string(azColName[i]) == "ANSWER")
 		{
-			id = (atoi(argv[i]));
+			id = std::stoi(argv[i]);
 		}
 	}
 	questions->push_back(Question(question, answers, id));
+	return 0;
+}
+
+int SqliteDatabase::callbackScores(void* data, int argc, char** argv, char** azColName)
+{
+	std::vector<std::string>* scores = (std::vector<std::string>*)data;
+	for (int i = 0; i < argc; i++)
+	{
+		scores->push_back(std::string(argv[i]));
+	}
 	return 0;
 }
 
