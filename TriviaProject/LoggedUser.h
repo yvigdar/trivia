@@ -9,4 +9,6 @@ public:
 	
 	// a function to get the username
 	std::string getUsername() const;
+
+	friend bool operator==(const LoggedUser& lhs, const LoggedUser& rhs);
 };

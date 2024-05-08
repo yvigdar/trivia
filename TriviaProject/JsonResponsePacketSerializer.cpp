@@ -51,8 +51,12 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPlayersInRoomResponse& gpirr)
 {
+    std::string allNames;
+    for (const auto& name : gpirr.players) {
+        allNames += name + " ";
+    }
     nlohmann::json jsonResponse = {
-         {"players", std::string(gpirr.players.begin(), gpirr.players.end())}
+         {"players", allNames}
     };
     return serializeResponse(jsonResponse.dump(), 5);
 }
@@ -75,16 +79,24 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetHighScoreResponse& ghsr)
 {
+    std::string stats;
+    for (const auto& stat : ghsr.statistics) {
+        stats += stat + " ";
+    }
     nlohmann::json jsonResponse = {
-         {"highScores", std::string(ghsr.statistics.begin(), ghsr.statistics.end())}
+         {"highScores", stats}
     };
     return serializeResponse(jsonResponse.dump(), 8);
 }
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPersonalStatsResponse& gpsr)
 {
+    std::string stats;
+    for (const auto& stat : gpsr.statistics) {
+        stats += stat + " ";
+    }
     nlohmann::json jsonResponse = {
-         {"userStatistics", std::string(gpsr.statistics.begin(), gpsr.statistics.end())}
+         {"userStatistics", stats}
     };
     return serializeResponse(jsonResponse.dump(), 9);
 }
