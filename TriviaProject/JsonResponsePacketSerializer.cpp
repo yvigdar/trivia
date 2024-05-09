@@ -29,6 +29,78 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
    
 }
 
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LogoutResponse& lr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", lr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 3);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetRoomsResponse& grs)
+{
+    std::string allNames;
+    for (const auto& room : grs.rooms) {
+        allNames += room.name + " ";
+    }
+    nlohmann::json jsonResponse = {
+         {"rooms", allNames}
+    };
+    return serializeResponse(jsonResponse.dump(), 4);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPlayersInRoomResponse& gpirr)
+{
+    std::string allNames;
+    for (const auto& name : gpirr.players) {
+        allNames += name + " ";
+    }
+    nlohmann::json jsonResponse = {
+         {"players", allNames}
+    };
+    return serializeResponse(jsonResponse.dump(), 5);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const JoinRoomResponse& jrr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", jrr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 6);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const CreateRoomResponse& crr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", crr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 7);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetHighScoreResponse& ghsr)
+{
+    std::string stats;
+    for (const auto& stat : ghsr.statistics) {
+        stats += stat + " ";
+    }
+    nlohmann::json jsonResponse = {
+         {"highScores", stats}
+    };
+    return serializeResponse(jsonResponse.dump(), 8);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPersonalStatsResponse& gpsr)
+{
+    std::string stats;
+    for (const auto& stat : gpsr.statistics) {
+        stats += stat + " ";
+    }
+    nlohmann::json jsonResponse = {
+         {"userStatistics", stats}
+    };
+    return serializeResponse(jsonResponse.dump(), 9);
+}
+
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const std::string& jsonResponse, int code) {
     std::vector<unsigned char> buffer;
 
