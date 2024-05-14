@@ -1,6 +1,8 @@
-﻿using System;
+﻿using GUI.Responses;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -26,15 +28,32 @@ namespace GUI
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            Menu men = new Menu();
-            Close();
-            men.ShowDialog();
-            men.Close();
+            // Send a login request
+            var signupMessage = new
+            {
+                username = user1.Text,
+                password = pass1.Text,
+                email = email1.Text
+            };
+            MainWindow.sc.SendMessage(1, signupMessage);
+
+            // Receive the login response
+            var signupResonse = MainWindow.sc.ReceiveResponse<SignupResonse>();
+
+            if (signupResonse.Status == 1)
+            {
+                // Login successful, navigate to the Menu window
+                Menu men = new Menu();
+                Close();
+                men.ShowDialog();
+                men.Close();
+            }
+            else
+            {
+                // Login failed, display an error message
+                MessageBox.Show("Invalid username or password or email.", "Signup Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
-        private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-
-        }
     }
 }

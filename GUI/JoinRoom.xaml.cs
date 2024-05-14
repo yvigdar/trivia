@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GUI.Responses;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -26,6 +27,15 @@ namespace GUI
         {
             InitializeComponent();
             DataContext = this;
+
+            MainWindow.sc.SendMessage(4, new { });
+
+            GetRoomsResponse response = MainWindow.sc.ReceiveResponse<GetRoomsResponse>();
+
+            foreach(var item in response.rooms)
+            {
+                MessageBox.Show(item.Name);
+            }
 
             // Initialize the collection and add some strings
             ButtonStrings = new ObservableCollection<string> { "Button 1", "Button 2", "Button 3" };

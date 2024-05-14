@@ -14,11 +14,16 @@ namespace GUI
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+
+
     public partial class MainWindow : Window
     {
+        public static ServerConnector sc = new ServerConnector();
+
         public MainWindow()
         {
             InitializeComponent();
+            sc.Connect();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
