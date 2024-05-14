@@ -19,6 +19,7 @@ namespace GUI
     /// </summary>
     public partial class Login : Window
     {
+
         public Login()
         {
             InitializeComponent();
@@ -26,16 +27,31 @@ namespace GUI
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            Menu men = new Menu();
-            Close();
-            men.ShowDialog();
-            men.Close();
+            // Send a login request
+            var loginMessage = new
+            {
+                username = user1.Text,
+                password = pass1.Text
+            };
+            MainWindow.sc.SendMessage(2, loginMessage);
 
+            // Receive the login response
+            var loginResponse = MainWindow.sc.ReceiveResponse<LoginResponse>();
+
+            if (loginResponse.Status == 1)
+            {
+                // Login successful, navigate to the Menu window
+                Menu men = new Menu();
+                Close();
+                men.ShowDialog();
+                men.Close();
+            }
+            else
+            {
+                // Login failed, display an error message
+                MessageBox.Show("Invalid username or password.", "Login Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
-        private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-
-        }
     }
 }

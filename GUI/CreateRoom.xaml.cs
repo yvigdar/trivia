@@ -1,6 +1,8 @@
-﻿using System;
+﻿using GUI.Responses;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.WebSockets;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -26,12 +28,36 @@ namespace GUI
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            var request = new
+            {
+                roomName = name1.Text,
+                maxUsers = int.Parse(name3.Text),
+                answerTimeout = int.Parse(name2.Text),
+                questionCount = int.Parse(name3_Copy.Text)
+            };
 
+            MainWindow.sc.SendMessage(7, request);
+
+            var response = MainWindow.sc.ReceiveResponse<CreateRoomResponse>();
+
+            if (response.Status == 1)
+            {
+                InRoom ir = new InRoom();
+                Close();
+                ir.ShowDialog();
+                ir.Close();
+                
+            }
+            else
+            {
+                MessageBox.Show("Can't create room.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                Menu men = new Menu();
+                Close();
+                men.ShowDialog();
+                men.Close();
+            }
         }
 
-        private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-
-        }
     }
 }

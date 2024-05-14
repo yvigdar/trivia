@@ -59,7 +59,7 @@ int SqliteDatabase::doesUserExist(std::string username)
 int SqliteDatabase::doesPasswordMatch(std::string username, std::string password)
 {
 	int found = 0;
-	std::string sqlStatement = "SELECT COUNT(*) FROM USERS WHERE NAME = '" + username + "' AND PASSWORD = " + password + " LIMIT 1;";
+	std::string sqlStatement = "SELECT COUNT(*) FROM USERS WHERE NAME = '" + username + "' AND PASSWORD = '" + password + "' LIMIT 1;";
 
 	char* errMessage;
 	int res = sqlite3_exec(db, sqlStatement.c_str(), callbackInt, &found, &errMessage);

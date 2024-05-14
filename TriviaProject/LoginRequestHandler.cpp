@@ -44,7 +44,6 @@ RequestResult LoginRequestHandler::login(RequestInfo ri)
     RequestResult rr;
     LoginResponse loginResponse;
     loginResponse.status = 1;
-    rr.response = JsonResponsePacketSerializer::serializeResponse(loginResponse);
     // actually handles the response by deserializing it and adding it to the database and login manager
     LoginRequest lr = JsonRequestPacketDeserializer::deserializeLoginRequest(ri.buffer);
     if (m_handleFactory.getLoginManager().login(lr.username, lr.password))
@@ -54,10 +53,12 @@ RequestResult LoginRequestHandler::login(RequestInfo ri)
     }
     else
     {
+        loginResponse.status = 0;
         // creates a new login handler
         rr.newHandler = m_handleFactory.createLoginRequestHandler();
     }
 
+    rr.response = JsonResponsePacketSerializer::serializeResponse(loginResponse);
     return rr;
 }
 
@@ -80,6 +81,7 @@ RequestResult LoginRequestHandler::signup(RequestInfo ri)
     }
     else
     {
+        signupResponse.status = 0;
         // creates a login request handler
         rr.newHandler = m_handleFactory.createLoginRequestHandler();
     }

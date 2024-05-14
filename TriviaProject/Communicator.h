@@ -1,18 +1,18 @@
 #pragma once
 #include <WinSock2.h>
 #include <Windows.h>
-#include "LoginRequestHandler.h"
 #include <map>
 #include <exception>
 #include <iostream>
 #include <thread>
 #include <fstream>
 #include <sstream>
+#include "LoginRequestHandler.h"
 #include "JsonResponsePacketSerializer.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "RequestHandleFactory.h"
-const int PORT = 40000;
 
+const int PORT = 40000;
 
 class Communicator
 {

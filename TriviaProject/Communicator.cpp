@@ -90,50 +90,52 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 {
 	try
 	{
-		std::vector<unsigned char> requestBuffer;
-		char buffer[1024];
-		int bytesReceived;
-
-		// get the request from the user
-		do
+		while(true)
 		{
-			bytesReceived = recv(clientSocket, buffer, sizeof(buffer), 0);
-			if (bytesReceived > 0) // if we recieved bytes then add it into the vector
+			std::vector<unsigned char> requestBuffer;
+			char buffer[1024];
+			int bytesReceived;
+
+			// get the request from the user
+			do
 			{
-				requestBuffer.insert(requestBuffer.end(), buffer, buffer + bytesReceived);
+				bytesReceived = recv(clientSocket, buffer, sizeof(buffer), 0);
+				if (bytesReceived > 0) // if we recieved bytes then add it into the vector
+				{
+					requestBuffer.insert(requestBuffer.end(), buffer, buffer + bytesReceived);
+				}
+				// continue looping as long as there are more bytes to read
+			} while (bytesReceived == sizeof(buffer));
+
+			RequestInfo ri;
+			ri.buffer = requestBuffer;
+			ri.RequestId = 1;
+			ri.receivalTime = std::time(nullptr);
+
+			// finds the user in the clients
+			auto it = m_clients.find(clientSocket);
+			if (it == m_clients.end())
+			{
+				throw std::exception("Couldn't find client in map.");
 			}
-			// continue looping as long as there are more bytes to read
-		} while (bytesReceived == sizeof(buffer));
 
+			// handles the request of the user
+			RequestResult rr = it->second->handleRequest(ri);
+			std::vector<unsigned char> responseBuffer = rr.response;
 
-		RequestInfo ri;
-		ri.buffer = requestBuffer;
-		ri.RequestId = 1;
-		ri.receivalTime = std::time(nullptr);
+			// deletes the previous handle and sets a new one
+			if (it->second != nullptr)
+			{
+				delete it->second;
+			}
+			m_clients[clientSocket] = rr.newHandler;
 
-		// finds the user in the clients
-		auto it = m_clients.find(clientSocket);
-		if (it == m_clients.end())
-		{
-			throw std::exception("Couldn't find client in map.");
-		}
-
-		// handles the request of the user
-		RequestResult rr = it->second->handleRequest(ri);
-		std::vector<unsigned char> responseBuffer = rr.response;
-
-		// deletes the previous handle and sets a new one
-		if (it->second != nullptr)
-		{
-			delete it->second;
-		}
-		m_clients[clientSocket] = rr.newHandler;
-		
-		// sends the user request
-		int sendResult = send(clientSocket, reinterpret_cast<const char*>(responseBuffer.data()), responseBuffer.size(), 0);
-		if (sendResult == SOCKET_ERROR) // checks if there was an error
-		{
-			throw std::exception("failed to send");
+			// sends the user request
+			int sendResult = send(clientSocket, reinterpret_cast<const char*>(responseBuffer.data()), responseBuffer.size(), 0);
+			if (sendResult == SOCKET_ERROR) // checks if there was an error
+			{
+				throw std::exception("failed to send");
+			}
 		}
 		// closes the socket
 		int result = closesocket(clientSocket);

@@ -150,9 +150,8 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo ri)
     data.numOfQuestionsInGame = request.questionCount;
     data.timePerQuestion = request.answerTimeout;
 
-    m_handleFactory.getRoomManager().createRoom(m_user, data);
+    response.status = m_handleFactory.getRoomManager().createRoom(m_user, data) ? 1 : 0;
 
-    response.status = 1;
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
 
     return rr;
