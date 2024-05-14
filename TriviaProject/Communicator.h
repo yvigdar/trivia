@@ -18,7 +18,7 @@ class Communicator
 {
 public:
 	//constructor
-	Communicator(RequestHandleFactory rhf);
+	Communicator(RequestHandleFactory& rhf);
 
 	//destructor
 	~Communicator();
