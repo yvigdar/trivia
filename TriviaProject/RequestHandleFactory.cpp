@@ -2,7 +2,7 @@
 #include "LoginRequestHandler.h"
 #include "MenuRequestHandler.h"
 
-RequestHandleFactory::RequestHandleFactory(LoginManager lm, IDatabase* db, StatisticsManager sm, RoomManager rm) : m_loginManager(lm), m_database(db), m_StatisticsManager(sm), m_roomManager(rm)
+RequestHandleFactory::RequestHandleFactory(LoginManager lm, IDatabase* db, StatisticsManager sm) : m_loginManager(lm), m_database(db), m_StatisticsManager(sm), m_roomManager(RoomManager())
 { }
 
 LoginRequestHandler* RequestHandleFactory::createLoginRequestHandler()

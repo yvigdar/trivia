@@ -19,6 +19,7 @@ namespace GUI
     public partial class MainWindow : Window
     {
         public static ServerConnector sc = new ServerConnector();
+        public static string Username { get; set; }
 
         public MainWindow()
         {

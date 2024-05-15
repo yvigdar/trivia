@@ -9,7 +9,8 @@ namespace GUI.Responses
 {
     internal class GetRoomsResponse
     {
-        public int Status;
-        public List<RoomData> rooms;
+        public int Status { get; set; }
+        public string Rooms { get; set; }
+        public string IDs { get; set; }
     }
 }

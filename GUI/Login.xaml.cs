@@ -40,6 +40,7 @@ namespace GUI
 
             if (loginResponse.Status == 1)
             {
+                MainWindow.Username = user1.Text;
                 // Login successful, navigate to the Menu window
                 Menu men = new Menu();
                 Close();

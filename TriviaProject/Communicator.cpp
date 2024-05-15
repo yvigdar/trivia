@@ -1,7 +1,7 @@
 #include "Communicator.h"
 
 
-Communicator::Communicator(RequestHandleFactory rhf) : m_handleFactory(rhf)
+Communicator::Communicator(RequestHandleFactory& rhf) : m_handleFactory(rhf)
 {
 }
 

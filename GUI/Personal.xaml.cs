@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GUI.Responses;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -15,20 +16,36 @@ using System.Windows.Shapes;
 
 namespace GUI
 {
-    /// <summary>
-    /// Interaction logic for Personal.xaml
-    /// </summary>
     public partial class Personal : Window
     {
         public ObservableCollection<string> ButtonStrings { get; set; }
 
         public Personal()
         {
-            InitializeComponent();
             DataContext = this;
 
-            // Initialize the collection and add some strings
-            ButtonStrings = new ObservableCollection<string> { "Average answer time", "", "Num of correct answers", "", "Num of total answers", "", "Num of player games", "", "Score", "" };
+            // Send a request to get personal statistics
+            MainWindow.sc.SendMessage(9, new { });
+
+            // Receive the response
+            GetPersonalStatsResponse response = MainWindow.sc.ReceiveResponse<GetPersonalStatsResponse>();
+            string[] stats = response.UserStatistics.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            ButtonStrings = new ObservableCollection<string>
+            {
+                "Average answer time",
+                $"{stats[0]}",
+                "Number of correct answers",
+                $"{stats[1]}",
+                "Number of total answers",
+                $"{stats[2]}",
+                "Number of player games",
+                $"{stats[3]}",
+                "Score",
+                $"{stats[4]}"
+            };
+            InitializeComponent();
+            
         }
     }
 }

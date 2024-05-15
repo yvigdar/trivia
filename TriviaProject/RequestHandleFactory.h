@@ -11,7 +11,7 @@ class MenuRequestHandler;
 class RequestHandleFactory
 {
 public:
-	RequestHandleFactory(LoginManager lm, IDatabase* db, StatisticsManager sm, RoomManager rm);
+	RequestHandleFactory(LoginManager lm, IDatabase* db, StatisticsManager sm);
 
 	// creates a new instance of the login request handler
 	LoginRequestHandler* createLoginRequestHandler();
