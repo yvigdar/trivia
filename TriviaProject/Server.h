@@ -12,6 +12,7 @@ public:
 	void run();
 
 private:
+
 	// the database of the server
 	IDatabase* m_database;
 
