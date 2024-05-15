@@ -68,7 +68,6 @@ RequestResult LoginRequestHandler::signup(RequestInfo ri)
     RequestResult rr;
     SignupResponse signupResponse;
     signupResponse.status = 1;
-    rr.response = JsonResponsePacketSerializer::serializeResponse(signupResponse);
     
     // handles the signup response by deserializing it and adding it to the database
     SignupRequest sr = JsonRequestPacketDeserializer::deserializeSignupRequest(ri.buffer);
@@ -87,5 +86,6 @@ RequestResult LoginRequestHandler::signup(RequestInfo ri)
     }
 
 
+    rr.response = JsonResponsePacketSerializer::serializeResponse(signupResponse);
     return rr;
 }

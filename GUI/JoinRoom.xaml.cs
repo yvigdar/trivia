@@ -22,6 +22,8 @@ namespace GUI
     public partial class JoinRoom : Window
     {
         public ObservableCollection<string> ButtonStrings { get; set; }
+        string[] roomNames;
+        string[] ids;
 
         public JoinRoom()
         {
@@ -31,21 +33,44 @@ namespace GUI
             MainWindow.sc.SendMessage(4, new { });
 
             GetRoomsResponse response = MainWindow.sc.ReceiveResponse<GetRoomsResponse>();
+            roomNames = response.Rooms.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            ids = response.IDs.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            ButtonStrings = new ObservableCollection<string>(roomNames);
 
-            foreach(var item in response.rooms)
-            {
-                MessageBox.Show(item.Name);
-            }
-
-            // Initialize the collection and add some strings
-            ButtonStrings = new ObservableCollection<string> { "Button 1", "Button 2", "Button 3" };
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            Button clickedButton = (Button)sender;
-            string buttonText = clickedButton.Content.ToString();
-            MessageBox.Show($"Button '{buttonText}' was clicked!");
+            int id = 0;
+
+            for (int i = 0; i < ids.Length; i++)
+            {
+                if (roomNames[i] == ((Button)sender).Content.ToString())
+                {
+                    id = int.Parse(ids[i]);
+                }
+            }
+
+            MessageBox.Show(id.ToString());
+            MainWindow.sc.SendMessage(6, new { roomId = id });
+
+            JoinRoomResponse response = MainWindow.sc.ReceiveResponse<JoinRoomResponse>();
+            if (response.Status == 1)
+            {
+                InRoom ir = new InRoom();
+                Close();
+                ir.ShowDialog();
+                ir.Close();
+            }
+            else
+            {
+                MessageBox.Show("Can't join room.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                Menu men = new Menu();
+                Close();
+                men.ShowDialog();
+                men.Close();
+            }
         }
     }
 }

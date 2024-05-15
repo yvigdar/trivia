@@ -40,11 +40,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetRoomsResponse& grs)
 {
     std::string allNames;
+    std::string IDs;
     for (const auto& room : grs.rooms) {
         allNames += room.name + " ";
+        IDs += room.id + " ";
     }
     nlohmann::json jsonResponse = {
-         {"rooms", allNames}
+        {"status", 1},
+         {"rooms", allNames},
+        { "ids", IDs}
     };
     return serializeResponse(jsonResponse.dump(), 4);
 }

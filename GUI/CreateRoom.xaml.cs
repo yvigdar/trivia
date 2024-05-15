@@ -42,11 +42,11 @@ namespace GUI
 
             if (response.Status == 1)
             {
+                // Pass the roomId to the InRoom constructor
                 InRoom ir = new InRoom();
                 Close();
                 ir.ShowDialog();
                 ir.Close();
-                
             }
             else
             {
@@ -58,6 +58,5 @@ namespace GUI
                 men.Close();
             }
         }
-
     }
 }

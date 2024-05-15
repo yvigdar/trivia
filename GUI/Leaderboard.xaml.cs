@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GUI.Responses;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -24,11 +25,18 @@ namespace GUI
 
         public Leaderboard()
         {
-            InitializeComponent();
-            DataContext = this;
+            MainWindow.sc.SendMessage(8, new { });
+
+            // Receive the response
+            GetHighScoreResponse response = MainWindow.sc.ReceiveResponse<GetHighScoreResponse>();
+            string[] stats = response.Highscores.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
             // Initialize the collection and add some strings
-            ButtonStrings = new ObservableCollection<string> { "Top 3", "123", "122", "121" };
+            ButtonStrings = new ObservableCollection<string> { "Top 3", stats[0], stats[1], stats[2] };
+
+            DataContext = this;
+            InitializeComponent();
+
         }
     }
 }
