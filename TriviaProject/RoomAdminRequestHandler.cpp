@@ -55,6 +55,7 @@ RequestResult RoomAdminRequestHandler::closeRoomRequest(RequestInfo requestInfo)
     return result;
 }
 
+
 RequestResult RoomAdminRequestHandler::startGameRequest(RequestInfo requestInfo)
 {
     RequestResult result;
