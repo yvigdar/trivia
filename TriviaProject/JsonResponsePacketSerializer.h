@@ -9,6 +9,10 @@
 #include "CreateRoomResponse.h"
 #include "GetHighScoreResponse.h"
 #include "GetPersonalStatsResponse.h"
+#include "CloseRoomResponse.h"
+#include "StartGameResponse.h"
+#include "LeaveRoomResponse.h"
+#include "GetRoomStateResponse.h"
 #include "json.hpp"
 #include <vector>
 
@@ -29,7 +33,12 @@ public:
 	static std::vector<unsigned char> serializeResponse(const GetHighScoreResponse& ghsr);
 	static std::vector<unsigned char> serializeResponse(const GetPersonalStatsResponse& gpsr);
 
-private:
+	static std::vector<unsigned char> serializeResponse(const CloseRoomResponse& crr);
+	static std::vector<unsigned char> serializeResponse(const StartGameResponse& sgr);
+	static std::vector<unsigned char> serializeResponse(const GetRoomStateResponse& grsr);
+	static std::vector<unsigned char> serializeResponse(const LeaveRoomResponse& lrr);
+
 	// this will take a json string and will add the protocol code and the length in the start
 	static std::vector<unsigned char> serializeResponse(const std::string& jsonResponse, int code);
+private:
 };

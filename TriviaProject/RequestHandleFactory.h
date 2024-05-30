@@ -4,6 +4,8 @@
 #include "IDatabase.h"
 #include "RoomManager.h"
 #include "StatisticsManager.h"
+#include "RoomAdminRequestHandler.h"
+#include "RoomMemberRequestHandler.h"
 
 class LoginRequestHandler;
 class MenuRequestHandler;
@@ -18,7 +20,11 @@ public:
 
 	// creates a new instance of the menu request handler
 	MenuRequestHandler* createMenuRequestHandler(LoggedUser lu);
+
+	RoomAdminRequestHandler* createRoomAdminRequestHandler(LoggedUser user, Room& room);
+	RoomMemberRequestHandler* createRoomMemberRequestHandler(LoggedUser user, Room& room);
 	
+
 	// returns the loginManager
 	LoginManager& getLoginManager();
 	

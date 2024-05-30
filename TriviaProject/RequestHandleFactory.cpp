@@ -17,6 +17,15 @@ MenuRequestHandler* RequestHandleFactory::createMenuRequestHandler(LoggedUser lu
     return new MenuRequestHandler(*this, lu);
 }
 
+RoomAdminRequestHandler* RequestHandleFactory::createRoomAdminRequestHandler(LoggedUser user, Room& room)
+{
+    return new RoomAdminRequestHandler(user, room, *this);
+}
+
+RoomMemberRequestHandler* RequestHandleFactory::createRoomMemberRequestHandler(LoggedUser user, Room& room)
+{
+    return new RoomMemberRequestHandler(user, room, *this);
+}
 LoginManager& RequestHandleFactory::getLoginManager()
 {
     // returns the login manager

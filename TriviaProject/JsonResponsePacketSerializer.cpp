@@ -105,6 +105,46 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
     return serializeResponse(jsonResponse.dump(), 9);
 }
 
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const CloseRoomResponse& crr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", crr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 10);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const StartGameResponse& sgr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", sgr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 11);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetRoomStateResponse& grsr)
+{
+    std::string playersList;
+    for (const auto& player : grsr.players) {
+        playersList += player + " ";
+    }
+    nlohmann::json jsonResponse = {
+        {"status", grsr.status},
+        {"hasGameBegun", grsr.hasGameBegun},
+        {"players", playersList},
+        {"questionCount", grsr.questionCount},
+        {"answerTimeOut", grsr.answerTimeOut}
+    };
+    return serializeResponse(jsonResponse.dump(), 12);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LeaveRoomResponse& lrr)
+{
+    nlohmann::json jsonResponse = {
+        {"status", lrr.status}
+    };
+    return serializeResponse(jsonResponse.dump(), 13);
+}
+
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const std::string& jsonResponse, int code) {
     std::vector<unsigned char> buffer;
 
