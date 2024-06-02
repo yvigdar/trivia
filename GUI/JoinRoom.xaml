@@ -4,13 +4,9 @@
         Title="JoinRoom" Height="450" Width="800">
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <ItemsControl ItemsSource="{Binding ButtonStrings}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Button Content="{Binding}" Click="Button_Click" Margin="8" Height="40" Width="300" FontSize="24"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <StackPanel x:Name="RoomButtonsPanel" Orientation="Vertical">
+                <!-- Room buttons will be added dynamically here -->
+            </StackPanel>
         </ScrollViewer>
     </Grid>
 </Window>

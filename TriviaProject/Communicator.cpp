@@ -148,6 +148,13 @@ void Communicator::handleNewClient(SOCKET clientSocket)
     {
 		// incase there is an error we close the socket
         std::cout << "Error: " << e.what() << std::endl;
-        closesocket(clientSocket); // closes socket
+		try
+		{
+			closesocket(clientSocket); // closes socket
+		}
+		catch(...)
+		{
+
+		}
     }
 }

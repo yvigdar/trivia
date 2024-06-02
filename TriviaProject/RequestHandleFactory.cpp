@@ -1,6 +1,8 @@
 #include "RequestHandleFactory.h"
 #include "LoginRequestHandler.h"
 #include "MenuRequestHandler.h"
+#include "RoomAdminRequestHandler.h"
+#include "RoomMemberRequestHandler.h"
 
 RequestHandleFactory::RequestHandleFactory(LoginManager lm, IDatabase* db, StatisticsManager sm) : m_loginManager(lm), m_database(db), m_StatisticsManager(sm), m_roomManager(RoomManager())
 { }

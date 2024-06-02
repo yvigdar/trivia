@@ -1,10 +1,10 @@
 #pragma once
 #include "IRequestHandler.h"
 #include "LoggedUser.h"
-#include "Room.h"
 #include "RequestHandleFactory.h"
 #include "JsonResponsePacketSerializer.h"
 #include "JsonRequestPacketDeserializer.h"
+#include "RoomMemberRequestHandler.h"
 
 class RoomAdminRequestHandler : public IRequestHandler
 {

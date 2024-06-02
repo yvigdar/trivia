@@ -41,14 +41,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 {
     std::string allNames;
     std::string IDs;
+    
     for (const auto& room : grs.rooms) {
         allNames += room.name + " ";
-        IDs += room.id + " ";
+        IDs += std::to_string(room.id) + " ";
     }
     nlohmann::json jsonResponse = {
-        {"status", 1},
-         {"rooms", allNames},
-        { "ids", IDs}
+        { "status", 1 },
+        { "rooms" , allNames },
+        { "ids", IDs }
     };
     return serializeResponse(jsonResponse.dump(), 4);
 }
@@ -56,7 +57,8 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetPlayersInRoomResponse& gpirr)
 {
     std::string allNames;
-    for (const auto& name : gpirr.players) {
+    for (const auto& name : gpirr.players)
+    {
         allNames += name + " ";
     }
     nlohmann::json jsonResponse = {

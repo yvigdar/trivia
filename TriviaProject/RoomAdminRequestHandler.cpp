@@ -1,5 +1,6 @@
 #include "RoomAdminRequestHandler.h"
 
+
 RoomAdminRequestHandler::RoomAdminRequestHandler(LoggedUser& user, Room& room, RequestHandleFactory& handleFactory)
     : m_user(user.getUsername()), m_room(room), m_handleFactory(handleFactory)
 {
@@ -44,7 +45,7 @@ RequestResult RoomAdminRequestHandler::closeRoomRequest(RequestInfo requestInfo)
         ri.RequestId = 1;
         ri.receivalTime = std::time(nullptr);
 
-        m_handleFactory.createRoomMemberRequestHandler(LoggedUser(user), m_room)->handleRequest(ri);
+        (m_handleFactory.createRoomMemberRequestHandler(LoggedUser(user), m_room))->handleRequest(ri);
     }
 
     m_handleFactory.getRoomManager().deleteRoom(m_room.getRoomData().id);

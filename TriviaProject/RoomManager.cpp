@@ -8,7 +8,10 @@ bool RoomManager::createRoom(LoggedUser user, RoomData rd)
 {
     if (m_rooms.find(rd.id) == m_rooms.end())
     {
-        m_rooms.insert(std::make_pair(rd.id, Room(rd)));
+        Room r(rd);
+        r.addUser(user);
+        m_rooms.insert(std::make_pair(rd.id, r));
+        
         return true;
     }
     return false;

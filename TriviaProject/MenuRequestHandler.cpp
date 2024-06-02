@@ -76,12 +76,11 @@ RequestResult MenuRequestHandler::getRooms(RequestInfo ri) const
     RequestResult rr;
     GetRoomsResponse response;
     
-
     response.status = 1;
     response.rooms = m_handleFactory.getRoomManager().getRooms();
 
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
-    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
+    rr.newHandler = (IRequestHandler*)this;
 
     return rr;
 }
@@ -94,6 +93,7 @@ RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo ri) const
     GetPlayersInRoomRequest request = JsonRequestPacketDeserializer::deserializeGetPlayersInRoomRequest(ri.buffer);
 
     response.players = m_handleFactory.getRoomManager().getRoom(request.roomId).getAllUsers();
+    
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
 
     rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
