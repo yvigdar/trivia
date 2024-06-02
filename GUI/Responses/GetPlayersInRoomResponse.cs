@@ -8,5 +8,6 @@ namespace GUI.Responses
 {
     internal class GetPlayersInRoomResponse
     {
+        public string Players { get; set; }
     }
 }

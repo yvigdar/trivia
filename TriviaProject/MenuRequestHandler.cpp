@@ -1,13 +1,14 @@
 #include "MenuRequestHandler.h"
 
 
-MenuRequestHandler::MenuRequestHandler(RequestHandleFactory& factory, LoggedUser lu) : m_handleFactory(factory), m_user(lu)
+MenuRequestHandler::MenuRequestHandler(RequestHandleFactory& factory, LoggedUser& lu) : m_handleFactory(factory), m_user(lu.getUsername())
 { }
 
 bool MenuRequestHandler::isRequestRelevant(RequestInfo ri)
 {
     return ri.buffer[0] >= 3 && ri.buffer[0] <= 9;
 }
+
 
 RequestResult MenuRequestHandler::handleRequest(RequestInfo ri)
 {
@@ -65,6 +66,8 @@ RequestResult MenuRequestHandler::signout(RequestInfo ri)
     logoutResponse.status = 1;
     rr.response = JsonResponsePacketSerializer::serializeResponse(logoutResponse);
 
+    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
+
     return rr;
 }
 
@@ -73,11 +76,11 @@ RequestResult MenuRequestHandler::getRooms(RequestInfo ri) const
     RequestResult rr;
     GetRoomsResponse response;
     
-
     response.status = 1;
     response.rooms = m_handleFactory.getRoomManager().getRooms();
 
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
+    rr.newHandler = (IRequestHandler*)this;
 
     return rr;
 }
@@ -90,7 +93,10 @@ RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo ri) const
     GetPlayersInRoomRequest request = JsonRequestPacketDeserializer::deserializeGetPlayersInRoomRequest(ri.buffer);
 
     response.players = m_handleFactory.getRoomManager().getRoom(request.roomId).getAllUsers();
+    
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
+
+    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
 
     return rr;
 }
@@ -104,6 +110,8 @@ RequestResult MenuRequestHandler::getPersonalStats(RequestInfo ri) const
     response.statistics = m_handleFactory.getStatisticsManager().getUserStatistics(m_user.getUsername());
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
 
+    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
+
     return rr;
 }
 
@@ -112,10 +120,11 @@ RequestResult MenuRequestHandler::getHighScore(RequestInfo ri) const
     RequestResult rr;
     GetHighScoreResponse response;
 
-
     response.status = 1;
     response.statistics = m_handleFactory.getStatisticsManager().getHighScore();
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
+
+    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
 
     return rr;
 }
@@ -131,6 +140,8 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo ri)
 
     response.status = 1;
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
+
+    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
 
     return rr;
 }
@@ -153,6 +164,8 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo ri)
     response.status = m_handleFactory.getRoomManager().createRoom(m_user, data) ? 1 : 0;
 
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
+
+    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
 
     return rr;
 }

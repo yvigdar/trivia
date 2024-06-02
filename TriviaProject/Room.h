@@ -14,6 +14,8 @@ public:
 	void removeUser(LoggedUser user);
 	std::vector<std::string> getAllUsers() const;
 
+	void startGame();
+
 	RoomData getRoomData() const;
 
 

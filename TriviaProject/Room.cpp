@@ -35,3 +35,8 @@ std::vector<std::string> Room::getAllUsers() const
 	}
 	return retVector;
 }
+
+void Room::startGame()
+{
+	m_metadata.isActive = true;
+}

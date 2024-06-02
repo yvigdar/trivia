@@ -124,7 +124,7 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 			std::vector<unsigned char> responseBuffer = rr.response;
 
 			// deletes the previous handle and sets a new one
-			if (it->second != nullptr)
+			if (it->second != nullptr && it->second != rr.newHandler)
 			{
 				delete it->second;
 			}
@@ -148,6 +148,13 @@ void Communicator::handleNewClient(SOCKET clientSocket)
     {
 		// incase there is an error we close the socket
         std::cout << "Error: " << e.what() << std::endl;
-        closesocket(clientSocket); // closes socket
+		try
+		{
+			closesocket(clientSocket); // closes socket
+		}
+		catch(...)
+		{
+
+		}
     }
 }

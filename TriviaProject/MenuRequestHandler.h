@@ -8,7 +8,7 @@
 class MenuRequestHandler : public IRequestHandler
 {
 public:
-	MenuRequestHandler(RequestHandleFactory& factory, LoggedUser lu);
+	MenuRequestHandler(RequestHandleFactory& factory, LoggedUser& lu);
 
 	// checks if the request is relevant
 	virtual bool isRequestRelevant(RequestInfo ri) override;
