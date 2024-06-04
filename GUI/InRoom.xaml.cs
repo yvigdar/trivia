@@ -2,6 +2,7 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Windows;
 using System.Windows.Threading;
 
@@ -27,7 +28,7 @@ namespace GUI
             }
             else
             {
-                CloseRoom_Copy.Visibility = Visibility.Collapsed;
+                Leav123eRoom1.Visibility = Visibility.Collapsed;
             }
 
             UpdateThing();
@@ -43,6 +44,12 @@ namespace GUI
             updateTimer.Start();
         }
 
+        protected override void OnClosed(EventArgs e)
+        {
+            base.OnClosed(e);
+            updateTimer.Stop();
+        }
+
         private void UpdateTimer_Tick(object sender, EventArgs e)
         {
             UpdateThing();
@@ -52,11 +59,27 @@ namespace GUI
         {
             try
             {
-                MainWindow.sc.SendMessage(5, new { roomId = roomId });
 
-                GetPlayersInRoomResponse response = MainWindow.sc.ReceiveResponse<GetPlayersInRoomResponse>();
+                MainWindow.sc.SendMessage(12, new { roomId = roomId });
+                GetRoomStateResponse response = new GetRoomStateResponse();
+                try
+                {
+                    response = MainWindow.sc.ReceiveResponse<GetRoomStateResponse>();
+                }
+                catch
+                {
+                    Menu menu = new Menu();
+                    Close();
+                    menu.ShowDialog();
+                    menu.Close();
+                }
+                if(response.HasGameBegun)
+                {
+                    MessageBox.Show("STARTED :)))");
+                }
 
                 string[] participants = response.Players.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                
 
                 // Update the admin text
                 if (participants.Length > 0)
@@ -73,5 +96,56 @@ namespace GUI
                 MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void StartGame_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow.sc.SendMessage(11, new { });
+
+            StartGameResponse response = MainWindow.sc.ReceiveResponse<StartGameResponse>();
+            if (response.Status == 1)
+            {
+                MessageBox.Show("STARTED GAME");
+            }
+            else
+            {
+                MessageBox.Show("Failed to start the game.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void CloseRoom_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow.sc.SendMessage(10, new { });
+
+            CloseRoomResponse response = MainWindow.sc.ReceiveResponse<CloseRoomResponse>();
+            if (response.Status == 1)
+            {
+                Menu menu = new Menu();
+                Close();
+                menu.ShowDialog();
+                menu.Close();
+            }
+            else
+            {
+                MessageBox.Show("Failed to close the room.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void LeaveRoom1(object sender, RoutedEventArgs e)
+        {
+            MainWindow.sc.SendMessage(13, new { });
+
+            LeaveRoomResponse response = MainWindow.sc.ReceiveResponse<LeaveRoomResponse>();
+            if (response.Status == 1)
+            {
+                Menu menu = new Menu();
+                Close();
+                menu.ShowDialog();
+                menu.Close();
+            }
+            else
+            {
+                MessageBox.Show("Failed to leave the room.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
     }
 }

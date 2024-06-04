@@ -13,19 +13,33 @@ bool RoomMemberRequestHandler::isRequestRelevant(RequestInfo requestInfo)
 
 RequestResult RoomMemberRequestHandler::handleRequest(RequestInfo requestInfo)
 {
-    RequestResult result;
-    switch (requestInfo.buffer[0])
+    RequestResult rr;
+    if (isRequestRelevant(requestInfo))
     {
-    case 12: // GetRoomStateRequest
-        result = getRoomStateRequest(requestInfo);
-        break;
-    case 13: // LeaveRoomRequest
-        result = leaveRoomRequest(requestInfo);
-        break;
-    default:
-        break;
+        switch (requestInfo.buffer[0])
+        {
+        case 12: // GetRoomStateRequest
+            rr = getRoomStateRequest(requestInfo);
+            break;
+        case 13: // LeaveRoomRequest
+            rr = leaveRoomRequest(requestInfo);
+            break;
+        default:
+            break;
+        }
     }
-    return result;
+    else
+    {
+        // if the request is not relevant return an error
+        rr.newHandler = (IRequestHandler*)m_handleFactory.createMenuRequestHandler(m_user);
+        ErrorResponse errorResponse;
+        errorResponse.message = "Invalid operation type";
+
+        // serializes the error response
+        rr.response = JsonResponsePacketSerializer::serializeResponse(errorResponse);
+    }
+    // returns the final response
+    return rr;
 }
 
 RequestResult RoomMemberRequestHandler::leaveRoomRequest(RequestInfo requestInfo)

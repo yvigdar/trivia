@@ -10,7 +10,7 @@ public:
 	RoomManager();
 	~RoomManager() = default;
 
-	bool createRoom(LoggedUser user, RoomData rd);
+	int createRoom(LoggedUser user, RoomData rd);
 	void deleteRoom(int id);
 	unsigned int getRoomState(int id) const;
 	std::vector<RoomData> getRooms() const;

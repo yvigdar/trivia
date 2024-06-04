@@ -24,9 +24,9 @@
         </ListBox>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-            <Button Content="Start Game" Margin="0,0,10,0" Name="StartGame"/>
-            <Button Content="Close Room" Name="CloseRoom"/>
+            <Button Content="Start Game" Margin="0,0,10,0" Name="StartGame" Click="StartGame_Click"/>
+            <Button Content="Close Room" Name="CloseRoom" Click="CloseRoom_Click"/>
         </StackPanel>
-        <Button Content="Leave Room" x:Name="CloseRoom_Copy" Margin="677,10,10,10" Grid.Row="2"/>
+        <Button Content="Leave Room" x:Name="Leav123eRoom1" Margin="677,10,10,10" Grid.Row="2" Click="LeaveRoom1"/>
     </Grid>
 </Window>

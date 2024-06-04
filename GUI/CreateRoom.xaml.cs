@@ -39,21 +39,8 @@ namespace GUI
             MainWindow.sc.SendMessage(7, request);
 
             var response = MainWindow.sc.ReceiveResponse<CreateRoomResponse>();
-            MainWindow.sc.SendMessage(4, new { });
 
-            GetRoomsResponse response1 = MainWindow.sc.ReceiveResponse<GetRoomsResponse>();
-            string[] ids = response1.IDs.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-
-            if (response.Status == 1)
-            {
-                // Pass the roomId to the InRoom constructor
-                InRoom ir = new InRoom(int.Parse(ids[ids.Length - 1]), true);
-
-                Close();
-                ir.ShowDialog();
-                ir.Close();
-            }
-            else
+            if (response.Status == 0)
             {
                 MessageBox.Show("Can't create room.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 
@@ -61,6 +48,15 @@ namespace GUI
                 Close();
                 men.ShowDialog();
                 men.Close();
+            }
+            else
+            {
+                // Pass the roomId to the InRoom constructor
+                InRoom ir = new InRoom(response.Status, true);
+
+                Close();
+                ir.ShowDialog();
+                ir.Close();
             }
         }
     }

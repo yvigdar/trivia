@@ -14,19 +14,32 @@ bool RoomAdminRequestHandler::isRequestRelevant(RequestInfo requestInfo)
 RequestResult RoomAdminRequestHandler::handleRequest(RequestInfo requestInfo)
 {
     RequestResult result;
-    switch (requestInfo.buffer[0])
+    if (isRequestRelevant(requestInfo))
     {
-    case 10: // CloseRoomRequest
-        result = closeRoomRequest(requestInfo);
-        break;
-    case 11: // StartGameRequest
-        result = startGameRequest(requestInfo);
-        break;
-    case 12: // GetRoomStateRequest
-        result = getRoomStateRequest(requestInfo);
-        break;
-    default:
-        break;
+        switch (requestInfo.buffer[0])
+        {
+        case 10: // CloseRoomRequest
+            result = closeRoomRequest(requestInfo);
+            break;
+        case 11: // StartGameRequest
+            result = startGameRequest(requestInfo);
+            break;
+        case 12: // GetRoomStateRequest
+            result = getRoomStateRequest(requestInfo);
+            break;
+        default:
+            break;
+        }
+    }
+    else
+    {
+        // if the request is not relevant return an error
+        result.newHandler = (IRequestHandler*)m_handleFactory.createMenuRequestHandler(m_user);
+        ErrorResponse errorResponse;
+        errorResponse.message = "Invalid operation type";
+
+        // serializes the error response
+        result.response = JsonResponsePacketSerializer::serializeResponse(errorResponse);
     }
     return result;
 }
@@ -66,7 +79,7 @@ RequestResult RoomAdminRequestHandler::startGameRequest(RequestInfo requestInfo)
     m_room.startGame();
 
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
-    result.newHandler = (IRequestHandler*)m_handleFactory.createMenuRequestHandler(m_user);
+    result.newHandler = this;
     
     return result;
 }
