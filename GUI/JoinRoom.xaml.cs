@@ -32,7 +32,6 @@ namespace GUI
                 MainWindow.sc.SendMessage(4, new { });
 
                 GetRoomsResponse response = MainWindow.sc.ReceiveResponse<GetRoomsResponse>();
-
                 string[] roomNames = response.Rooms.Split(' ', StringSplitOptions.RemoveEmptyEntries);
                 string[] ids = response.IDs.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 

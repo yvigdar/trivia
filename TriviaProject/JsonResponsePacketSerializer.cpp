@@ -23,7 +23,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 {
     // serializes the response
     nlohmann::json jsonResponse = {
-        {"message", lr.message}
+        { "message", lr.message }
     };
     return serializeResponse(jsonResponse.dump(), 0);
    

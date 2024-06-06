@@ -4,7 +4,7 @@ RoomManager::RoomManager()
 {
 }
 
-bool RoomManager::createRoom(LoggedUser user, RoomData rd)
+int RoomManager::createRoom(LoggedUser user, RoomData rd)
 {
     if (m_rooms.find(rd.id) == m_rooms.end())
     {
@@ -12,9 +12,9 @@ bool RoomManager::createRoom(LoggedUser user, RoomData rd)
         r.addUser(user);
         m_rooms.insert(std::make_pair(rd.id, r));
         
-        return true;
+        return rd.id;
     }
-    return false;
+    return 0;
 }
 
 void RoomManager::deleteRoom(int id)

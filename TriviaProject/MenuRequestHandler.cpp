@@ -141,7 +141,7 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo ri)
     response.status = 1;
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
 
-    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
+    rr.newHandler = (IRequestHandler*)m_handleFactory.createRoomMemberRequestHandler(m_user, m_handleFactory.getRoomManager().getRoom(request.roomId));
 
     return rr;
 }
@@ -154,18 +154,19 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo ri)
     CreateRoomRequest request = JsonRequestPacketDeserializer::deserializeCreateRoomRequest(ri.buffer);
 
     RoomData data;
-    data.id = m_handleFactory.getRoomManager().getRooms().size();
-    data.isActive = true;
+    data.id = m_handleFactory.getRoomManager().getRooms().size() + 1;
+    data.isActive = false;
     data.maxPlayers = request.maxUsers;
     data.name = request.roomName;
     data.numOfQuestionsInGame = request.questionCount;
     data.timePerQuestion = request.answerTimeout;
 
-    response.status = m_handleFactory.getRoomManager().createRoom(m_user, data) ? 1 : 0;
+    response.status = m_handleFactory.getRoomManager().createRoom(m_user, data);
+
 
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
-
-    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
+   
+    rr.newHandler = (IRequestHandler*)m_handleFactory.createRoomAdminRequestHandler(m_user, m_handleFactory.getRoomManager().getRoom(data.id));
 
     return rr;
 }
