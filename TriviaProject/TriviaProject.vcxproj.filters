@@ -87,6 +87,12 @@
     <ClCompile Include="RoomMemberRequestHandler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PlayerResults.h">
+      <Filter>Header Files\ResponseStructs</Filter>
+    </ClCompile>
+    <ClCompile Include="SubmitAnswerResponse.h">
+      <Filter>Header Files\ResponseStructs</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IRequestHandler.h">
@@ -208,6 +214,18 @@
     </ClInclude>
     <ClInclude Include="RoomMemberRequestHandler.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GetGameResultsResponse.h">
+      <Filter>Header Files\ResponseStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="GetQuestionResponse.h">
+      <Filter>Header Files\ResponseStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="LeaveGameResponse.h">
+      <Filter>Header Files\ResponseStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="SubmitAnswerRequest.h">
+      <Filter>Header Files\RequestStructs</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

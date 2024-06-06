@@ -15,6 +15,10 @@
 #include "GetRoomStateResponse.h"
 #include "json.hpp"
 #include <vector>
+#include "GetGameResultsResponse.h"
+#include "SubmitAnswerResponse.h"
+#include "GetQuestionResponse.h"
+#include "LeaveGameResponse.h"
 
 class JsonResponsePacketSerializer
 {
@@ -37,6 +41,11 @@ public:
 	static std::vector<unsigned char> serializeResponse(const StartGameResponse& sgr);
 	static std::vector<unsigned char> serializeResponse(const GetRoomStateResponse& grsr);
 	static std::vector<unsigned char> serializeResponse(const LeaveRoomResponse& lrr);
+
+	static std::vector<unsigned char> serializeResponse(const GetGameResultsResponse& response);
+	static std::vector<unsigned char> serializeResponse(const SubmitAnswerResponse& response);
+	static std::vector<unsigned char> serializeResponse(const GetQuestionResponse& response);
+	static std::vector<unsigned char> serializeResponse(const LeaveGameResponse& response);
 
 	// this will take a json string and will add the protocol code and the length in the start
 	static std::vector<unsigned char> serializeResponse(const std::string& jsonResponse, int code);
