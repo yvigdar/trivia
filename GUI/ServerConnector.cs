@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net.Sockets;
 using System.Text;
 using System.Windows;
+using GUI.Responses;
 using Newtonsoft.Json;
 
 namespace GUI
@@ -79,7 +80,17 @@ namespace GUI
                 byte[] responseData = new byte[responseSize];
                 socket.Receive(responseData);
 
-                return JsonDeserializer.Deserialize<T>(responseData);
+
+                if (responseCode == 0) // Error response
+                {
+                    ErrorResponse errorResponse = JsonDeserializer.Deserialize<ErrorResponse>(responseData);
+                    MessageBox.Show($"Error: {errorResponse.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    throw new Exception(errorResponse.Message);
+                }
+                else
+                {
+                    return JsonDeserializer.Deserialize<T>(responseData);
+                }
             }
             catch (SocketException e)
             {

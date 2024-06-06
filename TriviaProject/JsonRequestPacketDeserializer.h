@@ -8,6 +8,7 @@
 #include "JoinRoomRequest.h"
 #include "GetPlayersInRoomRequest.h"
 
+
 class JsonRequestPacketDeserializer
 {
 public:
@@ -22,6 +23,7 @@ public:
 	static JoinRoomRequest deserializeJoinRoomRequest(const std::vector<unsigned char>& buffer);
 
 	static GetPlayersInRoomRequest deserializeGetPlayersInRoomRequest(const std::vector<unsigned char>& buffer);
+
 private:
 	// this function takes json data and turns it into a struct
 	static std::vector<unsigned char> extractJsonData(const std::vector<unsigned char>& buffer);

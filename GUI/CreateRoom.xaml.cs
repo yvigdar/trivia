@@ -40,15 +40,7 @@ namespace GUI
 
             var response = MainWindow.sc.ReceiveResponse<CreateRoomResponse>();
 
-            if (response.Status == 1)
-            {
-                // Pass the roomId to the InRoom constructor
-                InRoom ir = new InRoom();
-                Close();
-                ir.ShowDialog();
-                ir.Close();
-            }
-            else
+            if (response.Status == 0)
             {
                 MessageBox.Show("Can't create room.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 
@@ -56,6 +48,15 @@ namespace GUI
                 Close();
                 men.ShowDialog();
                 men.Close();
+            }
+            else
+            {
+                // Pass the roomId to the InRoom constructor
+                InRoom ir = new InRoom(response.Status, true);
+
+                Close();
+                ir.ShowDialog();
+                ir.Close();
             }
         }
     }

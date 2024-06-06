@@ -16,6 +16,9 @@
     <Filter Include="Header Files\ResponseStructs">
       <UniqueIdentifier>{cf94d646-1d5e-4bdb-8b5b-9ec41b5da300}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\RequestStructs">
+      <UniqueIdentifier>{09189c90-0fd6-4b59-8fef-de9750970878}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="IRequestHandler.cpp">
@@ -75,6 +78,15 @@
     <ClCompile Include="StatisticsManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="CloseRoomResponse.h">
+      <Filter>Header Files\ResponseStructs</Filter>
+    </ClCompile>
+    <ClCompile Include="RoomAdminRequestHandler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RoomMemberRequestHandler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IRequestHandler.h">
@@ -98,13 +110,7 @@
     <ClInclude Include="json.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="LoginRequest.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="JsonRequestPacketDeserializer.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SignupRequest.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="RequestInfo.h">
@@ -167,19 +173,40 @@
     <ClInclude Include="ErrorResponse.h">
       <Filter>Header Files\ResponseStructs</Filter>
     </ClInclude>
-    <ClInclude Include="JoinRoomRequest.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GetPlayersInRoomRequest.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CreateRoomRequest.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Question.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StatisticsManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StartGameResponse.h">
+      <Filter>Header Files\ResponseStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="GetRoomStateResponse.h">
+      <Filter>Header Files\ResponseStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="LeaveRoomResponse.h">
+      <Filter>Header Files\ResponseStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="CreateRoomRequest.h">
+      <Filter>Header Files\RequestStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="GetPlayersInRoomRequest.h">
+      <Filter>Header Files\RequestStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="JoinRoomRequest.h">
+      <Filter>Header Files\RequestStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="LoginRequest.h">
+      <Filter>Header Files\RequestStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="SignupRequest.h">
+      <Filter>Header Files\RequestStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="RoomAdminRequestHandler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RoomMemberRequestHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

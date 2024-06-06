@@ -7,18 +7,26 @@
         mc:Ignorable="d"
         Title="InRoom" Height="450" Width="800">
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="7*"/>
-            <ColumnDefinition Width="3*"/>
-        </Grid.ColumnDefinitions>
-        <ListView d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0,37,0,0" HorizontalAlignment="Center" Width="447" Grid.Column="1" FontSize="18" VerticalAlignment="Top" SelectionChanged="ListView_SelectionChanged">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn/>
-                </GridView>
-            </ListView.View>
-        </ListView>
-        <Label Grid.Column="1" Content="Admin Name" HorizontalAlignment="Center" Margin="0,242,0,0" VerticalAlignment="Top" Height="42" Width="153" FontSize="20" HorizontalContentAlignment="Center"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
+        <TextBlock Grid.Row="0" Text="Admin:" Name="Sigma" FontWeight="Bold" Margin="10"/>
+
+        <ListBox Grid.Row="1" x:Name="PlayerListBox" Margin="10">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button Content="Start Game" Margin="0,0,10,0" Name="StartGame" Click="StartGame_Click"/>
+            <Button Content="Close Room" Name="CloseRoom" Click="CloseRoom_Click"/>
+        </StackPanel>
+        <Button Content="Leave Room" x:Name="Leav123eRoom1" Margin="677,10,10,10" Grid.Row="2" Click="LeaveRoom1"/>
     </Grid>
 </Window>

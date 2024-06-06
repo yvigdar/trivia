@@ -1,32 +1,151 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using GUI.Responses;
+using System;
+using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Linq.Expressions;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace GUI
 {
-    /// <summary>
-    /// Interaction logic for InRoom.xaml
-    /// </summary>
     public partial class InRoom : Window
     {
-        public InRoom()
+
+        private int roomId;
+        private bool isAdmin;
+        private DispatcherTimer updateTimer;
+
+        public InRoom(int roomId, bool isAdmin)
         {
             InitializeComponent();
+            this.roomId = roomId;
+            this.isAdmin = isAdmin;
+
+            if(!isAdmin)
+            {
+                StartGame.Visibility = Visibility.Collapsed;
+                CloseRoom.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                Leav123eRoom1.Visibility = Visibility.Collapsed;
+            }
+
+            UpdateThing();
+
+            StartUpdatingParticipants();
         }
 
-        private void ListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void StartUpdatingParticipants()
         {
-
+            updateTimer = new DispatcherTimer();
+            updateTimer.Interval = TimeSpan.FromSeconds(3);
+            updateTimer.Tick += UpdateTimer_Tick;
+            updateTimer.Start();
         }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            base.OnClosed(e);
+            updateTimer.Stop();
+        }
+
+        private void UpdateTimer_Tick(object sender, EventArgs e)
+        {
+            UpdateThing();
+        }
+
+        private void UpdateThing()
+        {
+            try
+            {
+
+                MainWindow.sc.SendMessage(12, new { roomId = roomId });
+                GetRoomStateResponse response = new GetRoomStateResponse();
+                try
+                {
+                    response = MainWindow.sc.ReceiveResponse<GetRoomStateResponse>();
+                }
+                catch
+                {
+                    Menu menu = new Menu();
+                    Close();
+                    menu.ShowDialog();
+                    menu.Close();
+                }
+                if(response.HasGameBegun)
+                {
+                    MessageBox.Show("STARTED :)))");
+                }
+
+                string[] participants = response.Players.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                
+
+                // Update the admin text
+                if (participants.Length > 0)
+                {
+                    Sigma.Text = "Admin: " + participants[0];
+                }
+
+                // Update the participant list
+                PlayerListBox.ItemsSource = participants.Skip(1);
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void StartGame_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow.sc.SendMessage(11, new { });
+
+            StartGameResponse response = MainWindow.sc.ReceiveResponse<StartGameResponse>();
+            if (response.Status == 1)
+            {
+                MessageBox.Show("STARTED GAME");
+            }
+            else
+            {
+                MessageBox.Show("Failed to start the game.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void CloseRoom_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow.sc.SendMessage(10, new { });
+
+            CloseRoomResponse response = MainWindow.sc.ReceiveResponse<CloseRoomResponse>();
+            if (response.Status == 1)
+            {
+                Menu menu = new Menu();
+                Close();
+                menu.ShowDialog();
+                menu.Close();
+            }
+            else
+            {
+                MessageBox.Show("Failed to close the room.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void LeaveRoom1(object sender, RoutedEventArgs e)
+        {
+            MainWindow.sc.SendMessage(13, new { });
+
+            LeaveRoomResponse response = MainWindow.sc.ReceiveResponse<LeaveRoomResponse>();
+            if (response.Status == 1)
+            {
+                Menu menu = new Menu();
+                Close();
+                menu.ShowDialog();
+                menu.Close();
+            }
+            else
+            {
+                MessageBox.Show("Failed to leave the room.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
     }
 }

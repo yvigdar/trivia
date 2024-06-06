@@ -1,63 +1,82 @@
 ﻿using GUI.Responses;
 using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace GUI
 {
-    /// <summary>
-    /// Interaction logic for JoinRoom.xaml
-    /// </summary>
     public partial class JoinRoom : Window
     {
-        public ObservableCollection<string> ButtonStrings { get; set; }
-        string[] roomNames;
-        string[] ids;
+        private DispatcherTimer updateTimer;
 
         public JoinRoom()
         {
             InitializeComponent();
-            DataContext = this;
-
-            MainWindow.sc.SendMessage(4, new { });
-
-            GetRoomsResponse response = MainWindow.sc.ReceiveResponse<GetRoomsResponse>();
-            roomNames = response.Rooms.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            ids = response.IDs.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            ButtonStrings = new ObservableCollection<string>(roomNames);
-
+            StartUpdatingRooms();
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void StartUpdatingRooms()
         {
-            int id = 0;
+            updateTimer = new DispatcherTimer();
+            updateTimer.Interval = TimeSpan.FromSeconds(3);
+            updateTimer.Tick += UpdateTimer_Tick;
+            updateTimer.Start();
+        }
 
-            for (int i = 0; i < ids.Length; i++)
+        private void UpdateTimer_Tick(object sender, EventArgs e)
+        {
+            try
             {
-                if (roomNames[i] == ((Button)sender).Content.ToString())
+                MainWindow.sc.SendMessage(4, new { });
+
+                GetRoomsResponse response = MainWindow.sc.ReceiveResponse<GetRoomsResponse>();
+                string[] roomNames = response.Rooms.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                string[] ids = response.IDs.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+                RoomButtonsPanel.Children.Clear();
+
+                if (roomNames.Length == ids.Length)
                 {
-                    id = int.Parse(ids[i]);
+                    for (int i = 0; i < roomNames.Length; i++)
+                    {
+                        Button roomButton = new Button();
+                        roomButton.Content = roomNames[i];
+                        roomButton.Tag = ids[i];
+                        roomButton.Click += RoomButton_Click;
+                        roomButton.Margin = new Thickness(8);
+                        roomButton.Height = 40;
+                        roomButton.Width = 300;
+                        roomButton.FontSize = 24;
+
+                        RoomButtonsPanel.Children.Add(roomButton);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Error: Room names and IDs do not match.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
 
-            MessageBox.Show(id.ToString());
-            MainWindow.sc.SendMessage(6, new { roomId = id });
+        private void RoomButton_Click(object sender, RoutedEventArgs e)
+        {
+            Button roomButton = (Button)sender;
+            string roomId = roomButton.Tag.ToString();
+
+            MainWindow.sc.SendMessage(6, new { roomId = int.Parse(roomId) });
 
             JoinRoomResponse response = MainWindow.sc.ReceiveResponse<JoinRoomResponse>();
             if (response.Status == 1)
             {
-                InRoom ir = new InRoom();
+                updateTimer.Stop();
+
+                InRoom ir = new InRoom(int.Parse(roomId), false);
                 Close();
                 ir.ShowDialog();
                 ir.Close();
@@ -71,6 +90,12 @@ namespace GUI
                 men.ShowDialog();
                 men.Close();
             }
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            base.OnClosed(e);
+            updateTimer.Stop();
         }
     }
 }

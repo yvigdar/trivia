@@ -7,6 +7,8 @@
 
 class LoginRequestHandler;
 class MenuRequestHandler;
+class RoomAdminRequestHandler;
+class RoomMemberRequestHandler;
 
 class RequestHandleFactory
 {
@@ -18,7 +20,11 @@ public:
 
 	// creates a new instance of the menu request handler
 	MenuRequestHandler* createMenuRequestHandler(LoggedUser lu);
+
+	RoomAdminRequestHandler* createRoomAdminRequestHandler(LoggedUser user, Room& room);
+	RoomMemberRequestHandler* createRoomMemberRequestHandler(LoggedUser user, Room& room);
 	
+
 	// returns the loginManager
 	LoginManager& getLoginManager();
 	
