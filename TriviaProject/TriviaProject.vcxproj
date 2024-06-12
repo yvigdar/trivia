@@ -138,6 +138,7 @@
     <ClCompile Include="LoginResponse.h" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MenuRequestHandler.cpp" />
+    <ClCompile Include="PlayerResults.h" />
     <ClCompile Include="Question.cpp" />
     <ClCompile Include="RequestHandleFactory.cpp" />
     <ClCompile Include="Room.cpp" />
@@ -148,20 +149,24 @@
     <ClCompile Include="sqlite3.c" />
     <ClCompile Include="SqliteDatabase.cpp" />
     <ClCompile Include="StatisticsManager.cpp" />
+    <ClCompile Include="SubmitAnswerResponse.h" />
     <ClCompile Include="WSAInitializer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Communicator.h" />
     <ClInclude Include="CreateRoomRequest.h" />
     <ClInclude Include="CreateRoomResponse.h" />
+    <ClInclude Include="GetGameResultsResponse.h" />
     <ClInclude Include="GetHighScoreResponse.h" />
     <ClInclude Include="GetPersonalStatsResponse.h" />
     <ClInclude Include="GetPlayersInRoomRequest.h" />
     <ClInclude Include="GetPlayersInRoomResponse.h" />
+    <ClInclude Include="GetQuestionResponse.h" />
     <ClInclude Include="GetRoomsResponse.h" />
     <ClInclude Include="GetRoomStateResponse.h" />
     <ClInclude Include="JoinRoomRequest.h" />
     <ClInclude Include="JoinRoomResponse.h" />
+    <ClInclude Include="LeaveGameResponse.h" />
     <ClInclude Include="LeaveRoomResponse.h" />
     <ClInclude Include="LoggedUser.h" />
     <ClInclude Include="LoginManager.h" />
@@ -190,6 +195,7 @@
     <ClInclude Include="SqliteDatabase.h" />
     <ClInclude Include="StartGameResponse.h" />
     <ClInclude Include="StatisticsManager.h" />
+    <ClInclude Include="SubmitAnswerRequest.h" />
     <ClInclude Include="WSAInitializer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

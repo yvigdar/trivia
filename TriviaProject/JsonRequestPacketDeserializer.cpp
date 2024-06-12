@@ -74,6 +74,16 @@ GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersInRo
     return getPlayersInRoomRequest;
 }
 
+SubmitAnswerRequest JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(const std::vector<unsigned char>& buffer)
+{
+    std::vector<unsigned char> jsonData = extractJsonData(buffer);
+    nlohmann::json jsonRequest = nlohmann::json::parse(jsonData.begin(), jsonData.end());
+
+    SubmitAnswerRequest request;
+    request.answerId = jsonRequest["answerId"];
+    return request;
+}
+
 std::vector<unsigned char> JsonRequestPacketDeserializer::extractJsonData(const std::vector<unsigned char>& buffer) 
 {
     // reading the starting 4 bytes from the vector to get the message size
