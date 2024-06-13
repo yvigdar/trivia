@@ -26,7 +26,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
         { "message", lr.message }
     };
     return serializeResponse(jsonResponse.dump(), 0);
-   
+
 }
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LogoutResponse& lr)
@@ -41,7 +41,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 {
     std::string allNames;
     std::string IDs;
-    
+
     for (const auto& room : grs.rooms) {
         allNames += room.name + " ";
         IDs += std::to_string(room.id) + " ";
@@ -147,6 +147,61 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
     return serializeResponse(jsonResponse.dump(), 13);
 }
 
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetGameResultsResponse& response)
+{
+    nlohmann::json jsonResponse;
+    jsonResponse["status"] = response.status;
+
+    if (response.status == 1)
+    {
+        for (const auto& result : response.results)
+        {
+            nlohmann::json jsonResult;
+            jsonResult["username"] = result.username;
+            jsonResult["correctAnswerCount"] = result.correctAnswerCount;
+            jsonResult["wrongAnswerCount"] = result.wrongAnswerCount;
+            jsonResult["averageAnswerTime"] = result.averageAnswerTime;
+            jsonResponse["results"].push_back(jsonResult);
+        }
+    }
+
+    return serializeResponse(jsonResponse.dump(), 14);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const SubmitAnswerResponse& response)
+{
+    nlohmann::json jsonResponse;
+    jsonResponse["status"] = response.status;
+    return serializeResponse(jsonResponse.dump(), 15);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetQuestionResponse& response)
+{
+    nlohmann::json jsonResponse;
+    jsonResponse["status"] = response.status;
+
+    if (response.status == 1)
+    {
+        jsonResponse["question"] = response.question;
+
+        int i = 0;
+        for (const auto& answer : response.answers)
+        {
+            i++;
+            jsonResponse[std::to_string(i)] = answer.second;
+        }
+    }
+
+    return serializeResponse(jsonResponse.dump(), 16);
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const LeaveGameResponse& response)
+{
+    nlohmann::json jsonResponse;
+    jsonResponse["status"] = response.status;
+    return serializeResponse(jsonResponse.dump(), 17);
+}
+
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const std::string& jsonResponse, int code) {
     std::vector<unsigned char> buffer;
 
@@ -165,3 +220,4 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 
     return buffer;
 }
+
