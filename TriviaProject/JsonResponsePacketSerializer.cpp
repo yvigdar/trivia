@@ -174,7 +174,6 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
     jsonResponse["status"] = response.status;
     return serializeResponse(jsonResponse.dump(), 15);
 }
-
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const GetQuestionResponse& response)
 {
     nlohmann::json jsonResponse;
@@ -184,11 +183,9 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
     {
         jsonResponse["question"] = response.question;
 
-        int i = 0;
         for (const auto& answer : response.answers)
         {
-            i++;
-            jsonResponse[std::to_string(i)] = answer.second;
+            jsonResponse["answer" + std::to_string(answer.first)] = answer.second;
         }
     }
 

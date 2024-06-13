@@ -9,6 +9,10 @@ Game GameManager::createGame(Room room)
     // Create new game, get questions from DB
     Game game(room.getAllUsers(), m_database->getQuestions(room.getRoomData().numOfQuestionsInGame));
 
+    std::cout << "shalom" << std::endl;
+    std::cout << m_database->getQuestions(room.getRoomData().numOfQuestionsInGame).front().getQuestion() << std::endl;
+    std::cout << m_database->getQuestions(room.getRoomData().numOfQuestionsInGame).front().getPossibleAnswers().front() << std::endl;
+
     // Initialize game data for each player
     for (const auto& user : room.getAllUsers())
     {
@@ -22,7 +26,7 @@ Game GameManager::createGame(Room room)
 void GameManager::deleteGame(Game game)
 {
     // Remove game data for users
-    for (auto user : game.getPlayers())
+    for (const auto& user : game.getPlayers())
     {
         m_players.erase(user);
     }

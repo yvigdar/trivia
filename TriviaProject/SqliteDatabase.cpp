@@ -82,7 +82,7 @@ std::list<Question> SqliteDatabase::getQuestions(int amount)
 {
 	std::list<Question> questions;
 	//getting all albums
-	std::string getAllAlbums = "SELECT * FROM QUESTIONS LIMIT = " + std::to_string(amount) + ";";
+	std::string getAllAlbums = "SELECT * FROM QUESTIONS LIMIT " + std::to_string(amount) + ";";
 	char* errMessage = nullptr;
 	int res = sqlite3_exec(db, getAllAlbums.c_str(), callbackQuestions, &questions, &errMessage);
 	if (res != SQLITE_OK)
@@ -195,21 +195,14 @@ int SqliteDatabase::callbackQuestions(void* data, int argc, char** argv, char** 
 	std::string question;
 	std::vector<std::string> answers;
 	int id = 0;
-	for (int i = 0; i < argc; i++)
-	{
-		if (std::string(azColName[i]) == "QUESTION")
-		{
-			question = std::string(argv[i]);
-		}
-		else if (std::string(azColName[i]) == "POSS_ANS1" || std::string(azColName[i]) == "POSS_ANS2" || std::string(azColName[i]) == "POSS_ANS3" || std::string(azColName[i]) == "POSS_ANS4")
-		{
-			answers.push_back(std::string(argv[i]));
-		}
-		else if (std::string(azColName[i]) == "ANSWER")
-		{
-			id = std::stoi(argv[i]);
-		}
-	}
+
+	question = std::string(argv[0]);
+	answers.push_back(std::string(argv[1]));
+	answers.push_back(std::string(argv[2]));
+	answers.push_back(std::string(argv[3]));
+	answers.push_back(std::string(argv[4]));
+	id = std::stoi(argv[5]);
+
 	questions->push_back(Question(question, answers, id));
 	return 0;
 }

@@ -52,7 +52,7 @@ namespace GUI
             else
             {
                 // Pass the roomId to the InRoom constructor
-                InRoom ir = new InRoom(response.Status, true);
+                InRoom ir = new InRoom(response.Status, true, int.Parse(name2.Text));
 
                 Close();
                 ir.ShowDialog();

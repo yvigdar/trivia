@@ -8,7 +8,8 @@ typedef struct GameData
         : currentQuestion(question), correctAnswerCount(correctCount), wrongAnswerCount(wrongCount), averageAnswerTime(avgTime)
     {
     }
-    GameData();
+    GameData() : currentQuestion("error", { "", "", "", "" }, 1)
+    { }
 
     Question currentQuestion;
     unsigned int correctAnswerCount;

@@ -69,6 +69,13 @@ RequestResult RoomMemberRequestHandler::getRoomStateRequest(RequestInfo requestI
     response.answerTimeOut = roomData.timePerQuestion;
 
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
-    result.newHandler = this;
+    if (response.hasGameBegun)
+    {
+        result.newHandler = (IRequestHandler*)m_handleFactory.createGameRequestHandler(m_user);
+    }
+    else
+    {
+        result.newHandler = this;
+    }
     return result;
 }

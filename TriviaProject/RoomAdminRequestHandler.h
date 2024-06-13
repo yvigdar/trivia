@@ -5,6 +5,8 @@
 #include "JsonResponsePacketSerializer.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "RoomMemberRequestHandler.h"
+#include "GameRequestHandler.h"
+#include "GameManager.h"
 
 class RoomAdminRequestHandler : public IRequestHandler
 {

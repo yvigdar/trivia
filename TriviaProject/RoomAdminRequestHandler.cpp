@@ -78,8 +78,10 @@ RequestResult RoomAdminRequestHandler::startGameRequest(RequestInfo requestInfo)
     response.status = 1;
     m_room.startGame();
 
+    m_handleFactory.getGameManager().createGame(m_room);
+
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
-    result.newHandler = this;
+    result.newHandler = (IRequestHandler*)m_handleFactory.createGameRequestHandler(m_user);
     
     return result;
 }

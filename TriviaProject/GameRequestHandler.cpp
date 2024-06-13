@@ -3,7 +3,7 @@
 #include "JsonRequestPacketDeserializer.h"
 
 GameRequestHandler::GameRequestHandler(LoggedUser& user, RequestHandleFactory& handleFactory)
-    : m_user(user), m_handleFactory(handleFactory)
+    : m_user(user.getUsername()), m_handleFactory(handleFactory)
 {
 }
 
