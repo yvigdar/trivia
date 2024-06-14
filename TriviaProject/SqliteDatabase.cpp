@@ -25,7 +25,6 @@ bool SqliteDatabase::openDatabase()
 	}
 
 	return true;
-
 }
 
 bool SqliteDatabase::closeDatabase()
@@ -73,9 +72,10 @@ int SqliteDatabase::doesPasswordMatch(std::string username, std::string password
 
 int SqliteDatabase::addNewUser(std::string username, std::string password, std::string email)
 {
+	std::string sqlStatement2 = "INSERT INTO STATISTICS (NAME, SCORE, TIME_PLAYED, GAMES_PLAYED, QUESTIONS_ANSWERED, CORRECT_ANSWERS) VALUES('" + username + "', 0, 0, 0, 0, 0);";
 	std::string sqlStatement = "INSERT INTO USERS(NAME, PASSWORD, EMAIL) VALUES('" + username + "', '" + password + "', '" + email + "');";
 
-	return exec(sqlStatement);
+	return exec(sqlStatement) && exec(sqlStatement2);
 }
 
 std::list<Question> SqliteDatabase::getQuestions(int amount)
@@ -181,6 +181,11 @@ int SqliteDatabase::getNumOfPlayerGames(std::string name)
 		sqlite3_free(errMessage);
 	}
 	return num;
+}
+
+int SqliteDatabase::executeUpdateStats(std::string newStats)
+{
+	return exec(newStats);
 }
 
 int SqliteDatabase::callbackInt(void* data, int argc, char** argv, char** azColName)

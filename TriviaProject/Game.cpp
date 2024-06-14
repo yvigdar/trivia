@@ -7,6 +7,11 @@ Game::Game(const std::vector<Question>& questions, const std::map<LoggedUser, Ga
 
 void Game::removePlayer(LoggedUser user)
 {
+    auto it = m_players.find(user);
+    if (it != m_players.end())
+    {
+        m_players.erase(it);
+    }
 }
 
 GetQuestionResponse Game::getQuestionForUser(LoggedUser user)
@@ -56,6 +61,28 @@ unsigned int Game::getID() const
     return m_gameId;
 }
 
-void Game::submitGameStatsToDB(GameData gd) const
+void Game::submitGameStatsToDB(LoggedUser user, GameData gd, IDatabase* db)
 {
+    
+    float averageAnswerTime = db->getAverageAnswerTime(user.getUsername());
+    int totalAnswers = db->getNumOfTotalAnswers(user.getUsername());
+    int correctAnswers = db->getNumOfCorrectAnswers(user.getUsername());
+    int playerScore = db->getPlayerScore(user.getUsername());
+    int playerGames = db->getNumOfPlayerGames(user.getUsername());
+
+    int newTotalAnswers = totalAnswers + gd.correctAnswerCount + gd.wrongAnswerCount;
+    int newCorrectAnswers = correctAnswers + gd.correctAnswerCount;
+    float newAverageAnswerTime = (averageAnswerTime * totalAnswers + gd.averageAnswerTime * (gd.correctAnswerCount + gd.wrongAnswerCount)) / newTotalAnswers;
+    int newPlayerScore = playerScore + (gd.correctAnswerCount * 100); 
+    int newPlayerGames = playerGames + 1;
+
+    std::string updateStmt = "UPDATE STATISTICS SET "
+        "SCORE = " + std::to_string(newPlayerScore) + ", "
+        "TIME_PLAYED = " + std::to_string(static_cast<int>(newAverageAnswerTime)) + ", "
+        "GAMES_PLAYED = " + std::to_string(newPlayerGames) + ", "
+        "QUESTIONS_ANSWERED = " + std::to_string(newTotalAnswers) + ", "
+        "CORRECT_ANSWERS = " + std::to_string(newCorrectAnswers) + " "
+        "WHERE NAME = '" + user.getUsername() + "';";
+
+    db->executeUpdateStats(updateStmt);
 }

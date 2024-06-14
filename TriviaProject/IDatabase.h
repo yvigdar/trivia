@@ -19,4 +19,5 @@ public:
 	virtual int getNumOfPlayerGames(std::string name) = 0;
 	virtual int getPlayerScore(std::string name) = 0;
 	virtual std::vector<std::string> getHighScores() = 0;
+	virtual int executeUpdateStats(std::string newStats) = 0;
 };

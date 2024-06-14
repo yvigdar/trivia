@@ -8,6 +8,7 @@
 #include "SubmitAnswerResponse.h"
 #include <list>
 #include "GameData.h"
+#include "IDatabase.h"
 
 class Game
 {
@@ -22,7 +23,7 @@ public:
 
 private:
 
-    void submitGameStatsToDB(GameData gd) const;
+    void submitGameStatsToDB(LoggedUser user, GameData gd, IDatabase* db);
 
     unsigned int m_gameId;
     std::vector<Question> m_questions;

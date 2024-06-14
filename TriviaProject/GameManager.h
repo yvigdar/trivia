@@ -16,6 +16,7 @@ class GameManager
 {
 public:
     GameManager(IDatabase* db);
+    ~GameManager();
 
     Game* createGame(Room room);
     void deleteGame(Game game);
