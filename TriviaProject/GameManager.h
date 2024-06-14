@@ -10,20 +10,17 @@
 #include "GetQuestionResponse.h"
 #include "SubmitAnswerResponse.h"
 #include "GetGameResultsResponse.h"
+#include <list>
 
 class GameManager
 {
 public:
     GameManager(IDatabase* db);
 
-    Game createGame(Room room);
+    Game* createGame(Room room);
     void deleteGame(Game game);
-
-    GetQuestionResponse getQuestionForUser(LoggedUser user);
-    SubmitAnswerResponse submitAnswer(LoggedUser user, unsigned int answerId);
-    GetGameResultsResponse getGameResults(LoggedUser user);
 
 private:
     IDatabase* m_database;
-    std::map<LoggedUser, GameData> m_players;
+    std::vector<Game*> m_games;
 };

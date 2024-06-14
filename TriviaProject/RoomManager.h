@@ -15,7 +15,10 @@ public:
 	unsigned int getRoomState(int id) const;
 	std::vector<RoomData> getRooms() const;
 	Room& getRoom(int id);
+	int getNextRoomID() const;
 
 private:
 	std::map<unsigned int, Room> m_rooms;
+
+	static int roomID;
 };

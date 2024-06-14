@@ -154,7 +154,7 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo ri)
     CreateRoomRequest request = JsonRequestPacketDeserializer::deserializeCreateRoomRequest(ri.buffer);
 
     RoomData data;
-    data.id = m_handleFactory.getRoomManager().getRooms().size() + 1;
+    data.id = m_handleFactory.getRoomManager().getNextRoomID();
     data.isActive = false;
     data.maxPlayers = request.maxUsers;
     data.name = request.roomName;

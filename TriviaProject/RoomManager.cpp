@@ -1,5 +1,7 @@
 #include "RoomManager.h"
 
+int RoomManager::roomID = 0;
+
 RoomManager::RoomManager()
 {
 }
@@ -53,4 +55,10 @@ Room& RoomManager::getRoom(int id)
 {
     auto it = m_rooms.find(id);
     return it->second;
+}
+
+int RoomManager::getNextRoomID() const
+{
+    roomID++;
+    return roomID;
 }
