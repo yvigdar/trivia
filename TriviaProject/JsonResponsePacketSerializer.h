@@ -1,5 +1,7 @@
 #pragma once
 #include "LoginResponse.h"
+#pragma once
+#include "LoginResponse.h"
 #include "SignupResponse.h"
 #include "ErrorResponse.h"
 #include "LogoutResponse.h"

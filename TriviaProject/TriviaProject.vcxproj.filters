@@ -87,11 +87,14 @@
     <ClCompile Include="RoomMemberRequestHandler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="PlayerResults.h">
-      <Filter>Header Files\ResponseStructs</Filter>
+    <ClCompile Include="GameRequestHandler.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="SubmitAnswerResponse.h">
-      <Filter>Header Files\ResponseStructs</Filter>
+    <ClCompile Include="Game.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GameManager.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -218,14 +221,32 @@
     <ClInclude Include="GetGameResultsResponse.h">
       <Filter>Header Files\ResponseStructs</Filter>
     </ClInclude>
+    <ClInclude Include="SubmitAnswerResponse.h">
+      <Filter>Header Files\ResponseStructs</Filter>
+    </ClInclude>
+    <ClInclude Include="SubmitAnswerRequest.h">
+      <Filter>Header Files\RequestStructs</Filter>
+    </ClInclude>
     <ClInclude Include="GetQuestionResponse.h">
       <Filter>Header Files\ResponseStructs</Filter>
     </ClInclude>
     <ClInclude Include="LeaveGameResponse.h">
       <Filter>Header Files\ResponseStructs</Filter>
     </ClInclude>
-    <ClInclude Include="SubmitAnswerRequest.h">
-      <Filter>Header Files\RequestStructs</Filter>
+    <ClInclude Include="PlayerResults.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GameRequestHandler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Game.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GameManager.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -19,13 +19,12 @@ bool SqliteDatabase::openDatabase()
 		// creating all the tables
 		std::string sqlStatement = "CREATE TABLE USERS (NAME TEXT PRIMARY KEY, PASSWORD TEXT, EMAIL TEXT);";
 		std::string sqlStatement2 = "CREATE TABLE QUESTIONS (QUESTION TEXT PRIMARY KEY, POSS_ANS1 TEXT, POSS_ANS2 TEXT, POSS_ANS3, POSS_ANS4, ANSWER INTEGER);";
-		std::string sqlStatement3 = "INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"0\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"1\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"2\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"3\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"4\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"5\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"6\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"7\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"8\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"9\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"10\", \"1\", \"1\", \"1\", \"1\", 1);";
+		std::string sqlStatement3 = "INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who is the kachushest?\", \"vigder\", \"rudberg\", \"turgi\", \"dan\", 0);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who made these questions at 6 am alone?\", \"dan + vigder\", \"dan\", \"rudberg for dan\", \"turgi for dan\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who is the nonchalantest in the class?\", \"vigder\", \"rudberg\", \"dan\", \"arnon\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"how much water should you drink in a day\", \"3.7 liters for men, 2.7 liters for women\", \"2.5 liters for men, 1.5 liters for women\", \"4.1 liters for men, 3.3 liters for women\", \"3.3 liters for men, 2.9 liters for women\", 0);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who was the best teacher in magshimim?\", \"tarazan\", \"salman\", \"noa\", \"ron\", 2);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who is on the david goggins grind for magshimim\", \"vigder\", \"dan\", \"arnon\", \"turgiman\", 3);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"6\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"7\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"8\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"9\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"10\", \"1\", \"1\", \"1\", \"1\", 1);";
 		std::string sqlStatement4 = "CREATE TABLE STATISTICS (NAME TEXT PRIMARY KEY, SCORE INTEGER, TIME_PLAYED INTEGER, GAMES_PLAYED INTEGER, QUESTIONS_ANSWERED INTEGER, CORRECT_ANSWERS INTEGER);";
 		return exec(sqlStatement) && exec(sqlStatement2) && exec(sqlStatement3) && exec(sqlStatement4);
 	}
 
 	return true;
-
 }
 
 bool SqliteDatabase::closeDatabase()
@@ -73,16 +72,17 @@ int SqliteDatabase::doesPasswordMatch(std::string username, std::string password
 
 int SqliteDatabase::addNewUser(std::string username, std::string password, std::string email)
 {
+	std::string sqlStatement2 = "INSERT INTO STATISTICS (NAME, SCORE, TIME_PLAYED, GAMES_PLAYED, QUESTIONS_ANSWERED, CORRECT_ANSWERS) VALUES('" + username + "', 0, 0, 0, 0, 0);";
 	std::string sqlStatement = "INSERT INTO USERS(NAME, PASSWORD, EMAIL) VALUES('" + username + "', '" + password + "', '" + email + "');";
 
-	return exec(sqlStatement);
+	return exec(sqlStatement) && exec(sqlStatement2);
 }
 
 std::list<Question> SqliteDatabase::getQuestions(int amount)
 {
 	std::list<Question> questions;
 	//getting all albums
-	std::string getAllAlbums = "SELECT * FROM QUESTIONS LIMIT = " + std::to_string(amount) + ";";
+	std::string getAllAlbums = "SELECT * FROM QUESTIONS LIMIT " + std::to_string(amount) + ";";
 	char* errMessage = nullptr;
 	int res = sqlite3_exec(db, getAllAlbums.c_str(), callbackQuestions, &questions, &errMessage);
 	if (res != SQLITE_OK)
@@ -183,6 +183,11 @@ int SqliteDatabase::getNumOfPlayerGames(std::string name)
 	return num;
 }
 
+int SqliteDatabase::executeUpdateStats(std::string newStats)
+{
+	return exec(newStats);
+}
+
 int SqliteDatabase::callbackInt(void* data, int argc, char** argv, char** azColName)
 {
 	*(int*)data = std::stoi(argv[0]);
@@ -195,21 +200,14 @@ int SqliteDatabase::callbackQuestions(void* data, int argc, char** argv, char** 
 	std::string question;
 	std::vector<std::string> answers;
 	int id = 0;
-	for (int i = 0; i < argc; i++)
-	{
-		if (std::string(azColName[i]) == "QUESTION")
-		{
-			question = std::string(argv[i]);
-		}
-		else if (std::string(azColName[i]) == "POSS_ANS1" || std::string(azColName[i]) == "POSS_ANS2" || std::string(azColName[i]) == "POSS_ANS3" || std::string(azColName[i]) == "POSS_ANS4")
-		{
-			answers.push_back(std::string(argv[i]));
-		}
-		else if (std::string(azColName[i]) == "ANSWER")
-		{
-			id = std::stoi(argv[i]);
-		}
-	}
+
+	question = std::string(argv[0]);
+	answers.push_back(std::string(argv[1]));
+	answers.push_back(std::string(argv[2]));
+	answers.push_back(std::string(argv[3]));
+	answers.push_back(std::string(argv[4]));
+	id = std::stoi(argv[5]);
+
 	questions->push_back(Question(question, answers, id));
 	return 0;
 }

@@ -84,7 +84,7 @@ SubmitAnswerRequest JsonRequestPacketDeserializer::deserializeSubmitAnswerReques
     return request;
 }
 
-std::vector<unsigned char> JsonRequestPacketDeserializer::extractJsonData(const std::vector<unsigned char>& buffer) 
+std::vector<unsigned char> JsonRequestPacketDeserializer::extractJsonData(const std::vector<unsigned char>& buffer)
 {
     // reading the starting 4 bytes from the vector to get the message size
     int messageSize = (buffer[4] << 24) | (buffer[3] << 16) | (buffer[2] << 8) | buffer[1];
@@ -95,3 +95,4 @@ std::vector<unsigned char> JsonRequestPacketDeserializer::extractJsonData(const 
     // returning the json data
     return jsonData;
 }
+

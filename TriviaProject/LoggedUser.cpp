@@ -14,3 +14,8 @@ bool operator==(const LoggedUser& lhs, const LoggedUser& rhs)
 {
 	return lhs.getUsername() == rhs.getUsername();
 }
+
+bool operator<(const LoggedUser& lhs, const LoggedUser& rhs)
+{
+	return lhs.m_username < rhs.m_username;
+}

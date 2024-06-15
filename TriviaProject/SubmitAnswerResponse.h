@@ -5,3 +5,4 @@ typedef struct SubmitAnswerResponse
 {
     unsigned int status;
 } SubmitAnswerResponse;
+

@@ -36,6 +36,9 @@ public:
 	virtual std::vector<std::string> getHighScores() override;
 
 	virtual int getNumOfPlayerGames(std::string name) override;
+
+	virtual int executeUpdateStats(std::string newStats) override;
+	
 private:
 	// the database we are working with
 	sqlite3* db;

@@ -4,16 +4,18 @@
 #include "IDatabase.h"
 #include "RoomManager.h"
 #include "StatisticsManager.h"
+#include "GameManager.h"
 
 class LoginRequestHandler;
 class MenuRequestHandler;
 class RoomAdminRequestHandler;
 class RoomMemberRequestHandler;
+class GameRequestHandler;
 
 class RequestHandleFactory
 {
 public:
-	RequestHandleFactory(LoginManager lm, IDatabase* db, StatisticsManager sm);
+	RequestHandleFactory(LoginManager lm, IDatabase* db, StatisticsManager sm, GameManager gm);
 
 	// creates a new instance of the login request handler
 	LoginRequestHandler* createLoginRequestHandler();
@@ -24,11 +26,14 @@ public:
 	RoomAdminRequestHandler* createRoomAdminRequestHandler(LoggedUser user, Room& room);
 	RoomMemberRequestHandler* createRoomMemberRequestHandler(LoggedUser user, Room& room);
 	
-
+	GameRequestHandler* createGameRequestHandler(LoggedUser user, Game& game);
+	
 	// returns the loginManager
 	LoginManager& getLoginManager();
 	
 	RoomManager& getRoomManager();
+
+	GameManager& getGameManager();
 
 	StatisticsManager& getStatisticsManager();
 
@@ -42,4 +47,6 @@ private:
 	RoomManager m_roomManager;
 
 	StatisticsManager m_StatisticsManager;
+
+	GameManager m_gameManager;
 };

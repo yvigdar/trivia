@@ -8,3 +8,4 @@ typedef struct GetQuestionResponse
     std::string question;
     std::map<unsigned int, std::string> answers;
 } GetQuestionResponse;
+

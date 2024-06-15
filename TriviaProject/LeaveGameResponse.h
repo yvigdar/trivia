@@ -5,3 +5,4 @@ typedef struct LeaveGameResponse
 {
     unsigned int status;
 } LeaveGameResponse;
+

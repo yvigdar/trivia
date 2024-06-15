@@ -9,3 +9,4 @@ typedef struct PlayerResults
     unsigned int wrongAnswerCount;
     unsigned int averageAnswerTime;
 } PlayerResults;
+

@@ -11,4 +11,6 @@ public:
 	std::string getUsername() const;
 
 	friend bool operator==(const LoggedUser& lhs, const LoggedUser& rhs);
+	friend bool operator<(const LoggedUser& lhs, const LoggedUser& rhs);
+
 };
