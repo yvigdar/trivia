@@ -141,6 +141,7 @@
     <ClCompile Include="LoginResponse.h" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MenuRequestHandler.cpp" />
+    <ClCompile Include="PlayerResults.h" />
     <ClCompile Include="Question.cpp" />
     <ClCompile Include="RequestHandleFactory.cpp" />
     <ClCompile Include="Room.cpp" />
@@ -151,6 +152,7 @@
     <ClCompile Include="sqlite3.c" />
     <ClCompile Include="SqliteDatabase.cpp" />
     <ClCompile Include="StatisticsManager.cpp" />
+    <ClCompile Include="SubmitAnswerResponse.h" />
     <ClCompile Include="WSAInitializer.cpp" />
   </ItemGroup>
   <ItemGroup>
