@@ -21,6 +21,8 @@ public:
     Game* createGame(Room room);
     void deleteGame(Game game);
 
+    Game* getLatestGame() const;
+
 private:
     IDatabase* m_database;
     std::vector<Game*> m_games;

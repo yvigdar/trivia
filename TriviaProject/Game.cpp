@@ -47,11 +47,48 @@ SubmitAnswerResponse Game::submitAnswer(LoggedUser user, unsigned int answerId)
     }
     else
     {
+        response.status = 3;
         data.wrongAnswerCount++;
     }
 
-    // Update answer time, move to next question
-    // TODO
+    // move to the next question
+    if (data.correctAnswerCount + data.wrongAnswerCount < m_questions.size())
+    {
+        data.currentQuestion = m_questions[data.correctAnswerCount + data.wrongAnswerCount];
+    }
+    else
+    {
+        data.currentQuestion = Question("", { "", "", "", "" }, 0);
+        response.status = 2;
+    }
+    
+    return response;
+}
+
+GetGameResultsResponse Game::getGameResults() const
+{
+    GetGameResultsResponse response;
+    
+    bool gameEnded = true;
+
+    for (const auto& item : m_players)
+    {
+        PlayerResults current;
+        
+        if (item.second.currentQuestion.getQuestion() != "")
+        {
+            gameEnded = false;
+        }
+
+        current.averageAnswerTime = item.second.averageAnswerTime;
+        current.correctAnswerCount = item.second.correctAnswerCount;
+        current.wrongAnswerCount = item.second.wrongAnswerCount;
+        current.username = item.first.getUsername();
+
+        response.results.push_back(current);
+    }
+
+    response.status = gameEnded ? 2 : 1;
 
     return response;
 }

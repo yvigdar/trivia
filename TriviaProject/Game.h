@@ -9,6 +9,8 @@
 #include <list>
 #include "GameData.h"
 #include "IDatabase.h"
+#include "GetGameResultsResponse.h"
+#include "PlayerResults.h"
 
 class Game
 {
@@ -18,6 +20,8 @@ public:
     void removePlayer(LoggedUser user);
     GetQuestionResponse getQuestionForUser(LoggedUser user);
     SubmitAnswerResponse submitAnswer(LoggedUser user, unsigned int answerId);
+
+    GetGameResultsResponse getGameResults() const;
 
     unsigned int getID() const;
 

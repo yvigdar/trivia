@@ -10,12 +10,18 @@ namespace GUI
     {
         private DispatcherTimer timer;
         private int timeRemaining;
+        private int maxTime;
+        private int questionsRemaining;
+        private int correctAnswers;
 
-        public Game(int time1)
+        public Game(int time1, int questionCount)
         {
             InitializeComponent();
+            maxTime = time1;
+            questionsRemaining = questionCount;
+            correctAnswers = 0;
+
             StartGame();
-            timeRemaining = time1;
         }
 
         private void StartGame()
@@ -27,7 +33,7 @@ namespace GUI
             if (response.Status == 1)
             {
                 DisplayQuestion(response.Question, response.Answer1, response.Answer2, response.Answer3, response.Answer4);
-                StartTimer(timeRemaining);
+                StartTimer(maxTime);
             }
             else
             {
@@ -63,7 +69,7 @@ namespace GUI
             if (timeRemaining <= 0)
             {
                 timer.Stop();
-                SubmitAnswer(0); // Submit answer 0 if time runs out
+                SubmitAnswer(0);
             }
         }
 
@@ -81,11 +87,21 @@ namespace GUI
             // Send a request to submit the answer
             MainWindow.sc.SendMessage(15, new { answerId });
             SubmitAnswerResponse response = MainWindow.sc.ReceiveResponse<SubmitAnswerResponse>();
-
+            
+            questionsRemaining--;
             if (response.Status == 1)
             {
-                // Get the next question or end the game
+                correctAnswers++;
+            }
+            UpdateText();
+
+            if (response.Status == 1 || response.Status == 3)
+            {
                 GetNextQuestion();
+            }
+            else if (response.Status == 2)
+            {
+                EndGame();
             }
             else
             {
@@ -101,15 +117,8 @@ namespace GUI
 
             if (response.Status == 1)
             {
-                if (response.Question != null)
-                {
-                    DisplayQuestion(response.Question, response.Answer1, response.Answer2, response.Answer3, response.Answer4);
-                    StartTimer(timeRemaining);
-                }
-                else
-                {
-                    EndGame();
-                }
+                DisplayQuestion(response.Question, response.Answer1, response.Answer2, response.Answer3, response.Answer4);
+                StartTimer(maxTime);
             }
             else
             {
@@ -123,9 +132,9 @@ namespace GUI
             MainWindow.sc.SendMessage(14, new { });
             GetGameResultsResponse response = MainWindow.sc.ReceiveResponse<GetGameResultsResponse>();
 
-            if (response.Status == 1)
+            if (response.Status == 1 || response.Status == 2)
             {
-                Results resultsWindow = new Results(response.Results);
+                Results resultsWindow = new Results(response.Status == 2, response);
                 Close();
                 resultsWindow.ShowDialog();
                 resultsWindow.Close();
@@ -134,6 +143,12 @@ namespace GUI
             {
                 MessageBox.Show("Failed to get the game results.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void UpdateText()
+        {
+            RemainingQuestionsTextBlock.Text = $"Remaining Questions: {questionsRemaining}";
+            CorrectAnswersTextBlock.Text = $"Correct Answers: {correctAnswers}";
         }
     }
 }

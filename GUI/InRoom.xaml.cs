@@ -12,15 +12,18 @@ namespace GUI
     {
 
         private int roomId;
+        private int totalQuestionCount;
         private bool isAdmin;
         private DispatcherTimer updateTimer;
         private int timeee;
 
-        public InRoom(int roomId, bool isAdmin, int timee)
+        public InRoom(int roomId, bool isAdmin, int timee, int questionsRemaining)
         {
             InitializeComponent();
             this.roomId = roomId;
             this.isAdmin = isAdmin;
+            this.totalQuestionCount = questionsRemaining;
+
             timeee = timee;
 
             if(!isAdmin)
@@ -77,7 +80,7 @@ namespace GUI
                 }
                 if(response.HasGameBegun)
                 {
-                    Game game = new Game(response.AnswerTimeOut);
+                    Game game = new Game(response.AnswerTimeOut, response.QuestionCount);
                     Close();
                     game.ShowDialog();
                     game.Close();
@@ -109,7 +112,7 @@ namespace GUI
             StartGameResponse response = MainWindow.sc.ReceiveResponse<StartGameResponse>();
             if (response.Status == 1)
             {
-                Game game = new Game(timeee);
+                Game game = new Game(timeee, totalQuestionCount);
                 Close();
                 game.ShowDialog();
                 game.Close();

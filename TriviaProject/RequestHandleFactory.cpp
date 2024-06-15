@@ -32,9 +32,9 @@ RoomMemberRequestHandler* RequestHandleFactory::createRoomMemberRequestHandler(L
     return new RoomMemberRequestHandler(user, room, *this);
 }
 
-GameRequestHandler* RequestHandleFactory::createGameRequestHandler(LoggedUser user)
+GameRequestHandler* RequestHandleFactory::createGameRequestHandler(LoggedUser user, Game& game)
 {
-    return new GameRequestHandler(user, *this);
+    return new GameRequestHandler(user, *this, game, m_gameManager);
 }
 
 LoginManager& RequestHandleFactory::getLoginManager()

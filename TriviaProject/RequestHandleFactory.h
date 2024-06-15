@@ -26,7 +26,7 @@ public:
 	RoomAdminRequestHandler* createRoomAdminRequestHandler(LoggedUser user, Room& room);
 	RoomMemberRequestHandler* createRoomMemberRequestHandler(LoggedUser user, Room& room);
 	
-	GameRequestHandler* createGameRequestHandler(LoggedUser user);
+	GameRequestHandler* createGameRequestHandler(LoggedUser user, Game& game);
 	
 	// returns the loginManager
 	LoginManager& getLoginManager();

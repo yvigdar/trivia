@@ -8,6 +8,7 @@
                 <GridView>
                     <GridViewColumn Header="Player" DisplayMemberBinding="{Binding Username}" Width="200"/>
                     <GridViewColumn Header="Correct Answers" DisplayMemberBinding="{Binding CorrectAnswerCount}" Width="150"/>
+                    <GridViewColumn Header="Wrong Answers" DisplayMemberBinding="{Binding WrongAnswerCount}" Width="150"/>
                     <GridViewColumn Header="Average Time" DisplayMemberBinding="{Binding AverageAnswerTime}" Width="150"/>
                 </GridView>
             </ListView.View>

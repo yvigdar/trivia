@@ -2,8 +2,8 @@
 #include "JsonResponsePacketSerializer.h"
 #include "JsonRequestPacketDeserializer.h"
 
-GameRequestHandler::GameRequestHandler(LoggedUser& user, RequestHandleFactory& handleFactory)
-    : m_user(user.getUsername()), m_handleFactory(handleFactory)
+
+GameRequestHandler::GameRequestHandler(LoggedUser& user, RequestHandleFactory& handleFactory, Game& game, GameManager& gameManager) : m_user(user.getUsername()), m_handleFactory(handleFactory), m_game(game), m_gameManager(gameManager)
 {
 }
 
@@ -20,16 +20,16 @@ RequestResult GameRequestHandler::handleRequest(RequestInfo requestInfo)
         switch (requestInfo.buffer[0])
         {
         case 14: // GetGameResultsRequest
-            result = getGameResultsRequest(requestInfo);
+            result = getGameResults(requestInfo);
             break;
         case 15: // SubmitAnswerRequest 
-            result = submitAnswerRequest(requestInfo);
+            result = submitAnswer(requestInfo);
             break;
         case 16: // GetQuestionRequest
-            result = getQuestionRequest(requestInfo);
+            result = getQuestion(requestInfo);
             break;
         case 17: // LeaveGameRequest
-            result = leaveGameRequest(requestInfo);
+            result = leaveGame(requestInfo);
             break;
         default:
             break;
@@ -45,7 +45,7 @@ RequestResult GameRequestHandler::handleRequest(RequestInfo requestInfo)
     return result;
 }
 
-RequestResult GameRequestHandler::leaveGameRequest(RequestInfo requestInfo)
+RequestResult GameRequestHandler::leaveGame(RequestInfo requestInfo)
 {
     LeaveGameResponse response;
     response.status = 1;
@@ -76,30 +76,41 @@ RequestResult GameRequestHandler::leaveGameRequest(RequestInfo requestInfo)
     return result;
 }
 
-RequestResult GameRequestHandler::getQuestionRequest(RequestInfo requestInfo)
+RequestResult GameRequestHandler::getQuestion(RequestInfo requestInfo)
 {
-    GetQuestionResponse response = m_handleFactory.getGameManager().getQuestionForUser(m_user);
+    GetQuestionResponse response = m_game.getQuestionForUser(m_user);
     RequestResult result;
+
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
     result.newHandler = this;
     return result;
 }
 
-RequestResult GameRequestHandler::submitAnswerRequest(RequestInfo requestInfo)
+RequestResult GameRequestHandler::submitAnswer(RequestInfo requestInfo)
 {
     SubmitAnswerRequest request = JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(requestInfo.buffer);
-    SubmitAnswerResponse response = m_handleFactory.getGameManager().submitAnswer(m_user, request.answerId);
+    SubmitAnswerResponse response = m_game.submitAnswer(m_user, request.answerId);
+
     RequestResult result;
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
     result.newHandler = this;
     return result;
 }
 
-RequestResult GameRequestHandler::getGameResultsRequest(RequestInfo requestInfo)
+RequestResult GameRequestHandler::getGameResults(RequestInfo requestInfo)
 {
-    GetGameResultsResponse response = m_handleFactory.getGameManager().getGameResults(m_user);
+    GetGameResultsResponse response = m_game.getGameResults();
     RequestResult result;
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
-    result.newHandler = this;
+
+    if (response.status == 2)
+    {
+        result.newHandler = (IRequestHandler*)m_handleFactory.createMenuRequestHandler(LoggedUser(m_user.getUsername()));
+    }
+    else
+    {
+        result.newHandler = this;
+    }
+
     return result;
 }

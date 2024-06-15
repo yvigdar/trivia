@@ -151,19 +151,19 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeResponse(const
 {
     nlohmann::json jsonResponse;
     jsonResponse["status"] = response.status;
-
-    if (response.status == 1)
+    std::string results = "";
+    if (response.status == 2)
     {
         for (const auto& result : response.results)
         {
-            nlohmann::json jsonResult;
-            jsonResult["username"] = result.username;
-            jsonResult["correctAnswerCount"] = result.correctAnswerCount;
-            jsonResult["wrongAnswerCount"] = result.wrongAnswerCount;
-            jsonResult["averageAnswerTime"] = result.averageAnswerTime;
-            jsonResponse["results"].push_back(jsonResult);
+            results += result.username + " ";
+            results += std::to_string(result.correctAnswerCount) + " ";
+            results += std::to_string(result.wrongAnswerCount) + " ";
+            results += std::to_string(result.averageAnswerTime) + " ";
         }
     }
+
+    jsonResponse["results"] = results;
 
     return serializeResponse(jsonResponse.dump(), 14);
 }

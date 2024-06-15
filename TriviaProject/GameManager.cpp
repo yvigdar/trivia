@@ -41,3 +41,8 @@ void GameManager::deleteGame(Game game)
         m_games.erase(it);
     }
 }
+
+Game* GameManager::getLatestGame() const
+{
+    return m_games[m_games.size() - 1];
+}

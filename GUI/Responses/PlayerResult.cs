@@ -8,9 +8,9 @@ namespace GUI.Responses
 {
     public class PlayerResult
     {
-        public string Username;
-        public int CorrectAnswerCount;
-        public int WrongAnswerCount;
-        public double AverageAnswerTime;
+        public string Username { get; set; }
+        public int CorrectAnswerCount { get; set; }
+        public int WrongAnswerCount { get; set; }
+        public int AverageAnswerTime { get; set; }
     }
 }

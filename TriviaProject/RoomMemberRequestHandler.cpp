@@ -71,7 +71,7 @@ RequestResult RoomMemberRequestHandler::getRoomStateRequest(RequestInfo requestI
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
     if (response.hasGameBegun)
     {
-        result.newHandler = (IRequestHandler*)m_handleFactory.createGameRequestHandler(m_user);
+        result.newHandler = (IRequestHandler*)m_handleFactory.createGameRequestHandler(m_user, *(m_handleFactory.getGameManager().getLatestGame()));
     }
     else
     {

@@ -76,7 +76,7 @@ namespace GUI
             {
                 updateTimer.Stop();
 
-                InRoom ir = new InRoom(int.Parse(roomId), false, 0);
+                InRoom ir = new InRoom(int.Parse(roomId), false, 0, 0);
                 Close();
                 ir.ShowDialog();
                 ir.Close();
