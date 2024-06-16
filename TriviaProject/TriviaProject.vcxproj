@@ -171,6 +171,7 @@
     <ClInclude Include="GetQuestionResponse.h" />
     <ClInclude Include="GetRoomsResponse.h" />
     <ClInclude Include="GetRoomStateResponse.h" />
+    <ClInclude Include="IDatabase.h" />
     <ClInclude Include="JoinRoomRequest.h" />
     <ClInclude Include="JoinRoomResponse.h" />
     <ClInclude Include="LeaveGameResponse.h" />
@@ -186,7 +187,6 @@
     <ClInclude Include="LoginRequestHandler.h" />
     <ClInclude Include="LogoutResponse.h" />
     <ClInclude Include="MenuRequestHandler.h" />
-    <ClInclude Include="PlayerResults.h" />
     <ClInclude Include="Question.h" />
     <ClInclude Include="RequestHandleFactory.h" />
     <ClInclude Include="RequestInfo.h" />
@@ -204,7 +204,6 @@
     <ClInclude Include="StartGameResponse.h" />
     <ClInclude Include="StatisticsManager.h" />
     <ClInclude Include="SubmitAnswerRequest.h" />
-    <ClInclude Include="SubmitAnswerResponse.h" />
     <ClInclude Include="WSAInitializer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

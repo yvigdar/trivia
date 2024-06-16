@@ -10,7 +10,7 @@ public:
 	Room(RoomData metadata);
 	~Room() = default;
 
-	void addUser(LoggedUser user);
+	bool addUser(LoggedUser user);
 	void removeUser(LoggedUser user);
 	std::vector<std::string> getAllUsers() const;
 

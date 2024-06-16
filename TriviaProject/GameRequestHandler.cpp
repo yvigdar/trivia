@@ -106,6 +106,9 @@ RequestResult GameRequestHandler::getGameResults(RequestInfo requestInfo)
     if (response.status == 2)
     {
         result.newHandler = (IRequestHandler*)m_handleFactory.createMenuRequestHandler(LoggedUser(m_user.getUsername()));
+        m_handleFactory.getGameManager().sendDataToDatabaseOnGameEnd(m_game);
+
+        m_handleFactory.getRoomManager().deleteRoom(m_game.getID());
     }
     else
     {

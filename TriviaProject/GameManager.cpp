@@ -42,6 +42,11 @@ void GameManager::deleteGame(Game game)
     }
 }
 
+void GameManager::sendDataToDatabaseOnGameEnd(Game& game) const
+{
+    game.sendGameStats(m_database);
+}
+
 Game* GameManager::getLatestGame() const
 {
     return m_games[m_games.size() - 1];

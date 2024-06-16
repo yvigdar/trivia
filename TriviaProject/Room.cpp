@@ -3,13 +3,15 @@
 Room::Room(RoomData metadata) : m_metadata(metadata)
 { }
 
-void Room::addUser(LoggedUser user)
+bool Room::addUser(LoggedUser user)
 {
 	auto it = std::find(m_users.begin(), m_users.end(), user);
-	if (it == m_users.end())
+	if (it == m_users.end() && m_users.size() < m_metadata.maxPlayers)
 	{
 		m_users.push_back(user);
+		return true;
 	}
+	return false;
 }
 
 void Room::removeUser(LoggedUser user)

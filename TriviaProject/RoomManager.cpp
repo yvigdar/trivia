@@ -8,6 +8,13 @@ RoomManager::RoomManager()
 
 int RoomManager::createRoom(LoggedUser user, RoomData rd)
 {
+    for (const auto& item : m_rooms)
+    {
+        if (item.second.getRoomData().name == rd.name)
+        {
+            return 0;
+        }
+    }
     if (m_rooms.find(rd.id) == m_rooms.end())
     {
         Room r(rd);

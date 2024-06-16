@@ -21,6 +21,8 @@ public:
     Game* createGame(Room room);
     void deleteGame(Game game);
 
+    void sendDataToDatabaseOnGameEnd(Game& game) const;
+
     Game* getLatestGame() const;
 
 private:

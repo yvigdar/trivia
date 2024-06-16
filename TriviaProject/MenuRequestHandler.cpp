@@ -78,6 +78,17 @@ RequestResult MenuRequestHandler::getRooms(RequestInfo ri) const
     
     response.status = 1;
     response.rooms = m_handleFactory.getRoomManager().getRooms();
+    
+    for (auto it = response.rooms.begin(); it != response.rooms.end();) {
+        if (it->isActive)
+        {
+            it = response.rooms.erase(it);
+        }
+        else
+        {
+            it++;
+        }
+    }
 
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
     rr.newHandler = (IRequestHandler*)this;
@@ -96,7 +107,7 @@ RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo ri) const
     
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
 
-    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
+    rr.newHandler = (IRequestHandler*)this;
 
     return rr;
 }
@@ -110,7 +121,7 @@ RequestResult MenuRequestHandler::getPersonalStats(RequestInfo ri) const
     response.statistics = m_handleFactory.getStatisticsManager().getUserStatistics(m_user.getUsername());
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
 
-    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
+    rr.newHandler = (IRequestHandler*)this;
 
     return rr;
 }
@@ -124,7 +135,7 @@ RequestResult MenuRequestHandler::getHighScore(RequestInfo ri) const
     response.statistics = m_handleFactory.getStatisticsManager().getHighScore();
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
 
-    rr.newHandler = m_handleFactory.createMenuRequestHandler(m_user);
+    rr.newHandler = (IRequestHandler*)this;
 
     return rr;
 }
@@ -136,12 +147,18 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo ri)
 
     JoinRoomRequest request = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(ri.buffer);
 
-    m_handleFactory.getRoomManager().getRoom(request.roomId).addUser(m_user);
+    if (m_handleFactory.getRoomManager().getRoom(request.roomId).addUser(m_user))
+    {
+        response.status = 1;
+        rr.newHandler = (IRequestHandler*)m_handleFactory.createRoomMemberRequestHandler(m_user, m_handleFactory.getRoomManager().getRoom(request.roomId));
+    }
+    else
+    {
+        response.status = 0;
+        rr.newHandler = this;
+    }
 
-    response.status = 1;
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
-
-    rr.newHandler = (IRequestHandler*)m_handleFactory.createRoomMemberRequestHandler(m_user, m_handleFactory.getRoomManager().getRoom(request.roomId));
 
     return rr;
 }
@@ -162,11 +179,14 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo ri)
     data.timePerQuestion = request.answerTimeout;
 
     response.status = m_handleFactory.getRoomManager().createRoom(m_user, data);
+    if (response.status)
+        rr.newHandler = (IRequestHandler*)m_handleFactory.createRoomAdminRequestHandler(m_user, m_handleFactory.getRoomManager().getRoom(data.id));
+    else
+        rr.newHandler = this;
 
 
     rr.response = JsonResponsePacketSerializer::serializeResponse(response);
    
-    rr.newHandler = (IRequestHandler*)m_handleFactory.createRoomAdminRequestHandler(m_user, m_handleFactory.getRoomManager().getRoom(data.id));
 
     return rr;
 }

@@ -97,7 +97,7 @@ RequestResult RoomAdminRequestHandler::getRoomStateRequest(RequestInfo requestIn
     response.players = m_room.getAllUsers();
     response.questionCount = roomData.numOfQuestionsInGame;
     response.answerTimeOut = roomData.timePerQuestion;
-    
+
     result.response = JsonResponsePacketSerializer::serializeResponse(response);
     
     result.newHandler = this;

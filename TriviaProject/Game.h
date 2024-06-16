@@ -23,6 +23,8 @@ public:
 
     GetGameResultsResponse getGameResults() const;
 
+    void sendGameStats(IDatabase* db);
+
     unsigned int getID() const;
 
 private:

@@ -93,6 +93,14 @@ GetGameResultsResponse Game::getGameResults() const
     return response;
 }
 
+void Game::sendGameStats(IDatabase* db)
+{
+    for (const auto& item : m_players)
+    {
+        submitGameStatsToDB(item.first, item.second, db);
+    }
+}
+
 unsigned int Game::getID() const
 {
     return m_gameId;
@@ -110,7 +118,7 @@ void Game::submitGameStatsToDB(LoggedUser user, GameData gd, IDatabase* db)
     int newTotalAnswers = totalAnswers + gd.correctAnswerCount + gd.wrongAnswerCount;
     int newCorrectAnswers = correctAnswers + gd.correctAnswerCount;
     float newAverageAnswerTime = (averageAnswerTime * totalAnswers + gd.averageAnswerTime * (gd.correctAnswerCount + gd.wrongAnswerCount)) / newTotalAnswers;
-    int newPlayerScore = playerScore + (gd.correctAnswerCount * 100); 
+    int newPlayerScore = playerScore + (gd.correctAnswerCount * 100);
     int newPlayerGames = playerGames + 1;
 
     std::string updateStmt = "UPDATE STATISTICS SET "

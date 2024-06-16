@@ -37,6 +37,7 @@ public:
 
 	StatisticsManager& getStatisticsManager();
 
+
 private:
 	// uses the loginmanager to add the info to the database
 	LoginManager m_loginManager;
