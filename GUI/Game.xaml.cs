@@ -18,8 +18,10 @@ namespace GUI
         {
             InitializeComponent();
             maxTime = time1;
-            questionsRemaining = questionCount;
+            questionsRemaining = questionCount - 1;
             correctAnswers = 0;
+
+            UpdateText();
 
             StartGame();
         }

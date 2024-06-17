@@ -19,7 +19,7 @@ bool SqliteDatabase::openDatabase()
 		// creating all the tables
 		std::string sqlStatement = "CREATE TABLE USERS (NAME TEXT PRIMARY KEY, PASSWORD TEXT, EMAIL TEXT);";
 		std::string sqlStatement2 = "CREATE TABLE QUESTIONS (QUESTION TEXT PRIMARY KEY, POSS_ANS1 TEXT, POSS_ANS2 TEXT, POSS_ANS3, POSS_ANS4, ANSWER INTEGER);";
-		std::string sqlStatement3 = "INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who is the kachushest?\", \"vigder\", \"rudberg\", \"turgi\", \"dan\", 0);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who made these questions at 6 am alone?\", \"dan + vigder\", \"dan\", \"rudberg for dan\", \"turgi for dan\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who is the nonchalantest in the class?\", \"vigder\", \"rudberg\", \"dan\", \"arnon\", 3);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"how much water should you drink in a day\", \"3.7 liters for men, 2.7 liters for women\", \"2.5 liters for men, 1.5 liters for women\", \"4.1 liters for men, 3.3 liters for women\", \"3.3 liters for men, 2.9 liters for women\", 0);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who was the best teacher in magshimim?\", \"tarazan\", \"salman\", \"noa\", \"ron\", 2);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who is on the david goggins grind for magshimim\", \"vigder\", \"dan\", \"arnon\", \"turgiman\", 3);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"6\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"7\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"8\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"9\", \"1\", \"1\", \"1\", \"1\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"10\", \"1\", \"1\", \"1\", \"1\", 1);";
+		std::string sqlStatement3 = "INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who is the kachushest?\", \"vigder\", \"rudberg\", \"turgi\", \"dan\", 0);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who made these questions at 6 am alone?\", \"dan + vigder\", \"dan\", \"rudberg for dan\", \"turgi for dan\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who is the nonchalantest in the class?\", \"vigder\", \"rudberg\", \"dan\", \"arnon\", 3);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"how much water should you drink in a day in liters\", \"3.7 men, 2.7 women\", \"2.5 men, 1.5 women\", \"4.1 men, 3.3 women\", \"3.3 men, 2.9 women\", 0);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who was the best teacher in magshimim?\", \"tarazan\", \"salman\", \"noa\", \"ron\", 2);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who is on the david goggins grind for magshimim\", \"vigder\", \"dan\", \"arnon\", \"turgiman\", 3);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"how many lines of code did turgiman write\", \"10,200\", \"5,500\", \"100,000 he sucks\", \"6,300\", 1);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"why did rudberg sit so long on his gui\", \"hes dumb\", \"he wanted it to look good\", \"he failed(ours is better)\", \"he spent all pesach\", 2);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"whos the most goated team\", \"turgiman + rudberg(amitim)\", \"aronon + rudberg\", \"turgiman + turgiman\", \"dan + vigder\", 3);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who was ori fisher\", \"a man with a goated camera\", \"an ex member of magshimim\", \"a man that didnt do his homework\", \"all of the above\", 3);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who has the largest head\", \"turgiman + arnon(i dont know which is bigger)\", \"rudberg\", \"vigder\", \"dan\", 0);INSERT INTO QUESTIONS(QUESTION, POSS_ANS1, POSS_ANS2, POSS_ANS3, POSS_ANS4, ANSWER) VALUES(\"who spent the least time doing this project\", \"rudberg + arnon\", \"turgiman + turgiman (he thinks hes cool)\", \"dan + vigder\", \"ofir + fisher\", 3);";
 		std::string sqlStatement4 = "CREATE TABLE STATISTICS (NAME TEXT PRIMARY KEY, SCORE INTEGER, TIME_PLAYED INTEGER, GAMES_PLAYED INTEGER, QUESTIONS_ANSWERED INTEGER, CORRECT_ANSWERS INTEGER);";
 		return exec(sqlStatement) && exec(sqlStatement2) && exec(sqlStatement3) && exec(sqlStatement4);
 	}
@@ -82,7 +82,7 @@ std::list<Question> SqliteDatabase::getQuestions(int amount)
 {
 	std::list<Question> questions;
 	//getting all albums
-	std::string getAllAlbums = "SELECT * FROM QUESTIONS LIMIT " + std::to_string(amount) + ";";
+	std::string getAllAlbums = "SELECT * FROM QUESTIONS ORDER BY RANDOM() LIMIT " + std::to_string(amount) + ";";
 	char* errMessage = nullptr;
 	int res = sqlite3_exec(db, getAllAlbums.c_str(), callbackQuestions, &questions, &errMessage);
 	if (res != SQLITE_OK)
@@ -105,11 +105,12 @@ float SqliteDatabase::getAverageAnswerTime(std::string name)
 		std::cerr << "SQL error: " << errMessage << std::endl;
 		sqlite3_free(errMessage);
 	}
+
 	if (num == 0)
 	{
 		return 0;
 	}
-	return (float)(totalAnswers / num);
+	return (float)(num / totalAnswers);
 }
 
 int SqliteDatabase::getNumOfTotalAnswers(std::string name)

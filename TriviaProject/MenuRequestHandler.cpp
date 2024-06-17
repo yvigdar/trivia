@@ -79,7 +79,8 @@ RequestResult MenuRequestHandler::getRooms(RequestInfo ri) const
     response.status = 1;
     response.rooms = m_handleFactory.getRoomManager().getRooms();
     
-    for (auto it = response.rooms.begin(); it != response.rooms.end();) {
+    for (auto it = response.rooms.begin(); it != response.rooms.end();)
+    {
         if (it->isActive)
         {
             it = response.rooms.erase(it);

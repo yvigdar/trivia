@@ -11,6 +11,10 @@
 #include "IDatabase.h"
 #include "GetGameResultsResponse.h"
 #include "PlayerResults.h"
+#include <iostream>
+#include <chrono>
+#include <math.h>
+#include <ctime>
 
 class Game
 {
@@ -34,4 +38,5 @@ private:
     unsigned int m_gameId;
     std::vector<Question> m_questions;
     std::map<LoggedUser, GameData> m_players;
+    std::map<LoggedUser, std::chrono::system_clock::time_point> m_timePerPlayer;
 };

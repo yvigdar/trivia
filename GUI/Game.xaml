@@ -5,10 +5,10 @@
     <Grid>
         <TextBlock x:Name="QuestionTextBlock" HorizontalAlignment="Center" Margin="0,50,0,0" TextWrapping="Wrap" Text="sas" VerticalAlignment="Top" FontSize="20"/>
         <StackPanel HorizontalAlignment="Center" Margin="0,150,0,0" VerticalAlignment="Top">
-            <Button x:Name="Answer1Button" Content="asdf" Margin="0,10,0,0" Width="200" Height="40" FontSize="16" Click="AnswerButton_Click" Tag="0"/>
-            <Button x:Name="Answer2Button" Content="asdf" Margin="0,10,0,0" Width="200" Height="40" FontSize="16" Click="AnswerButton_Click" Tag="1"/>
-            <Button x:Name="Answer3Button" Content="asdf" Margin="0,10,0,0" Width="200" Height="40" FontSize="16" Click="AnswerButton_Click" Tag="2"/>
-            <Button x:Name="Answer4Button" Content="asdf" Margin="0,10,0,0" Width="200" Height="40" FontSize="16" Click="AnswerButton_Click" Tag="3"/>
+            <Button x:Name="Answer1Button" Content="asdf" Margin="0,10,0,0" Width="350" Height="40" FontSize="16" Click="AnswerButton_Click" Tag="0"/>
+            <Button x:Name="Answer2Button" Content="asdf" Margin="0,10,0,0" Width="350" Height="40" FontSize="16" Click="AnswerButton_Click" Tag="1"/>
+            <Button x:Name="Answer3Button" Content="asdf" Margin="0,10,0,0" Width="350" Height="40" FontSize="16" Click="AnswerButton_Click" Tag="2"/>
+            <Button x:Name="Answer4Button" Content="asdf" Margin="0,10,0,0" Width="350" Height="40" FontSize="16" Click="AnswerButton_Click" Tag="3"/>
         </StackPanel>
         <TextBlock x:Name="RemainingQuestionsTextBlock" HorizontalAlignment="Left" Margin="20,20,0,0" TextWrapping="Wrap" Text="Remaining Questions: 0" VerticalAlignment="Top" FontSize="16"/>
         <TextBlock x:Name="CorrectAnswersTextBlock" HorizontalAlignment="Right" Margin="0,20,20,0" TextWrapping="Wrap" Text="Correct Answers: 0" VerticalAlignment="Top" FontSize="16"/>

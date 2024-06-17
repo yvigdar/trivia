@@ -22,6 +22,7 @@ GetQuestionResponse Game::getQuestionForUser(LoggedUser user)
     GameData data = m_players[user];
     response.question = data.currentQuestion.getQuestion();
 
+    m_timePerPlayer[user] = std::chrono::system_clock::now();
 
     std::map<unsigned int, std::string> mapp;
     std::vector<std::string> vectorr = data.currentQuestion.getPossibleAnswers();
@@ -51,6 +52,10 @@ SubmitAnswerResponse Game::submitAnswer(LoggedUser user, unsigned int answerId)
         data.wrongAnswerCount++;
     }
 
+    std::chrono::duration<double> timeDiff = std::chrono::system_clock::now() - m_timePerPlayer[user];
+    double endTime = timeDiff.count();
+    m_players[user].averageAnswerTime = std::round((((m_players[user].wrongAnswerCount + m_players[user].correctAnswerCount - 1) * m_players[user].averageAnswerTime) + endTime) / (m_players[user].wrongAnswerCount + m_players[user].correctAnswerCount));
+
     // move to the next question
     if (data.correctAnswerCount + data.wrongAnswerCount < m_questions.size())
     {
@@ -61,6 +66,7 @@ SubmitAnswerResponse Game::submitAnswer(LoggedUser user, unsigned int answerId)
         data.currentQuestion = Question("", { "", "", "", "" }, 0);
         response.status = 2;
     }
+
     
     return response;
 }
@@ -117,17 +123,19 @@ void Game::submitGameStatsToDB(LoggedUser user, GameData gd, IDatabase* db)
 
     int newTotalAnswers = totalAnswers + gd.correctAnswerCount + gd.wrongAnswerCount;
     int newCorrectAnswers = correctAnswers + gd.correctAnswerCount;
-    float newAverageAnswerTime = (averageAnswerTime * totalAnswers + gd.averageAnswerTime * (gd.correctAnswerCount + gd.wrongAnswerCount)) / newTotalAnswers;
+    float timePlayed = averageAnswerTime * totalAnswers + gd.averageAnswerTime * (gd.correctAnswerCount + gd.wrongAnswerCount);
     int newPlayerScore = playerScore + (gd.correctAnswerCount * 100);
     int newPlayerGames = playerGames + 1;
 
     std::string updateStmt = "UPDATE STATISTICS SET "
         "SCORE = " + std::to_string(newPlayerScore) + ", "
-        "TIME_PLAYED = " + std::to_string(static_cast<int>(newAverageAnswerTime)) + ", "
+        "TIME_PLAYED = " + std::to_string(std::round(timePlayed)) + ", "
         "GAMES_PLAYED = " + std::to_string(newPlayerGames) + ", "
         "QUESTIONS_ANSWERED = " + std::to_string(newTotalAnswers) + ", "
         "CORRECT_ANSWERS = " + std::to_string(newCorrectAnswers) + " "
         "WHERE NAME = '" + user.getUsername() + "';";
+
+    std::cout << db->getAverageAnswerTime(user.getUsername()) << std::endl;
 
     db->executeUpdateStats(updateStmt);
 }
