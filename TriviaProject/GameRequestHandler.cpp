@@ -15,6 +15,12 @@ bool GameRequestHandler::isRequestRelevant(RequestInfo requestInfo)
 RequestResult GameRequestHandler::handleRequest(RequestInfo requestInfo)
 {
     RequestResult result;
+    if (requestInfo.buffer[0] == 50)
+    {
+        result = leaveGame(requestInfo);
+        m_handleFactory.getLoginManager().logout(m_user.getUsername());
+        return result;
+    }
     if (isRequestRelevant(requestInfo))
     {
         switch (requestInfo.buffer[0])

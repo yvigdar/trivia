@@ -121,6 +121,14 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 
 			if (ri.buffer.size() == 0)
 			{
+				RequestInfo kickOut;
+				kickOut.buffer = { 50 };
+				RequestResult rr = it->second->handleRequest(kickOut);
+				if (rr.newHandler != nullptr)
+				{
+					delete rr.newHandler;
+				}
+
 				it = m_clients.find(clientSocket);
 				m_clients.erase(it);
 				throw std::exception("Client has closed the connection unexpectedly");

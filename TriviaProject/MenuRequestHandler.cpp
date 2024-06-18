@@ -13,6 +13,10 @@ bool MenuRequestHandler::isRequestRelevant(RequestInfo ri)
 
 RequestResult MenuRequestHandler::handleRequest(RequestInfo ri)
 {
+    if (ri.buffer[0] == 50)
+    {
+        m_handleFactory.getLoginManager().logout(m_user.getUsername());
+    }
     RequestResult rr;
     if (isRequestRelevant(ri)) // If the request is relevant
     {

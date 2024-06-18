@@ -14,6 +14,13 @@ bool RoomAdminRequestHandler::isRequestRelevant(RequestInfo requestInfo)
 RequestResult RoomAdminRequestHandler::handleRequest(RequestInfo requestInfo)
 {
     RequestResult result;
+    if (requestInfo.buffer[0] == 50)
+    {
+        result = closeRoomRequest(requestInfo);
+        m_handleFactory.getLoginManager().logout(m_user.getUsername());
+        return result;
+    }
+
     if (isRequestRelevant(requestInfo))
     {
         // Check the request type and call the appropriate function
