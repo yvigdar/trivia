@@ -24,16 +24,19 @@ MenuRequestHandler* RequestHandleFactory::createMenuRequestHandler(LoggedUser lu
 
 RoomAdminRequestHandler* RequestHandleFactory::createRoomAdminRequestHandler(LoggedUser user, Room& room)
 {
+    // creates a room admin request handler
     return new RoomAdminRequestHandler(user, room, *this);
 }
 
 RoomMemberRequestHandler* RequestHandleFactory::createRoomMemberRequestHandler(LoggedUser user, Room& room)
 {
+    // creates a room member request handler
     return new RoomMemberRequestHandler(user, room, *this);
 }
 
 GameRequestHandler* RequestHandleFactory::createGameRequestHandler(LoggedUser user, Game& game)
 {
+    // creates a game request handler
     return new GameRequestHandler(user, *this, game, m_gameManager);
 }
 
@@ -45,15 +48,18 @@ LoginManager& RequestHandleFactory::getLoginManager()
 
 RoomManager& RequestHandleFactory::getRoomManager()
 {
+    // returns the room manager
     return m_roomManager;
 }
 
 GameManager& RequestHandleFactory::getGameManager()
 {
+    // returns the game manager
     return m_gameManager;
 }
 
 StatisticsManager& RequestHandleFactory::getStatisticsManager()
 {
+    // returns the statistics manager
     return m_StatisticsManager;
 }

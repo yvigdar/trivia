@@ -76,7 +76,10 @@ GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersInRo
 
 SubmitAnswerRequest JsonRequestPacketDeserializer::deserializeSubmitAnswerRequest(const std::vector<unsigned char>& buffer)
 {
+    // extracting the data from the json
     std::vector<unsigned char> jsonData = extractJsonData(buffer);
+
+    // turning the json request string into a json object
     nlohmann::json jsonRequest = nlohmann::json::parse(jsonData.begin(), jsonData.end());
 
     SubmitAnswerRequest request;
