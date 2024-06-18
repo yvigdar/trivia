@@ -7,6 +7,7 @@
 class Question
 {
 public:
+	//constructor
 	Question(std::string question, std::vector<std::string> possibleAnswers, int correctAnswerID);
 
 	std::string getQuestion() const;

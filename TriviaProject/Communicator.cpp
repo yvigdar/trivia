@@ -119,6 +119,21 @@ void Communicator::handleNewClient(SOCKET clientSocket)
 				throw std::exception("Couldn't find client in map.");
 			}
 
+			if (ri.buffer.size() == 0)
+			{
+				RequestInfo kickOut;
+				kickOut.buffer = { 50 };
+				RequestResult rr = it->second->handleRequest(kickOut);
+				if (rr.newHandler != nullptr)
+				{
+					delete rr.newHandler;
+				}
+
+				it = m_clients.find(clientSocket);
+				m_clients.erase(it);
+				throw std::exception("Client has closed the connection unexpectedly");
+			}
+
 			// handles the request of the user
 			RequestResult rr = it->second->handleRequest(ri);
 			std::vector<unsigned char> responseBuffer = rr.response;

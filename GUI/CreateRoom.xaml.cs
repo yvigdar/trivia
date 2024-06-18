@@ -28,13 +28,44 @@ namespace GUI
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            var request = new
+            var request = new { roomName = "yay", maxUsers = 0, answerTimeout = 0, questionCount = 0};
+            try
             {
-                roomName = name1.Text,
-                maxUsers = int.Parse(name3.Text),
-                answerTimeout = int.Parse(name2.Text),
-                questionCount = int.Parse(name3_Copy.Text)
-            };
+                request = new {
+                    roomName = name1.Text,
+                    maxUsers = int.Parse(name3.Text),
+                    answerTimeout = int.Parse(name2.Text),
+                    questionCount = int.Parse(name3_Copy.Text)
+                };
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Error: Can't enter letters in numbers fields");
+            }
+
+            if(int.Parse(name3_Copy.Text) > 11)
+            {
+                MessageBox.Show("Too many questions(max 11)");
+                return;
+            }
+
+            if (name1.Text.Split(" ").Length > 1)
+            {
+                MessageBox.Show("Cant name the room with a space");
+                return;
+            }
+
+            if (int.Parse(name2.Text) < 5)
+            {
+                MessageBox.Show("Not enough time(atleast 5)");
+                return;
+            }
+
+            if (int.Parse(name3.Text) <= 0)
+            {
+                MessageBox.Show("Not enough players");
+                return;
+            }
 
             MainWindow.sc.SendMessage(7, request);
 
@@ -52,7 +83,7 @@ namespace GUI
             else
             {
                 // Pass the roomId to the InRoom constructor
-                InRoom ir = new InRoom(response.Status, true);
+                InRoom ir = new InRoom(response.Status, true, int.Parse(name2.Text), int.Parse(name3_Copy.Text));
 
                 Close();
                 ir.ShowDialog();
