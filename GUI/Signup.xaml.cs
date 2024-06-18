@@ -26,8 +26,17 @@ namespace GUI
             InitializeComponent();
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
+        private void Button_Click(object sender, RoutedEventArgs e) {
+            if (user1.Text.Length == 0 || pass1.Text.Length == 0 || email1.Text.Length == 0)
+            {
+                MessageBox.Show("Field cannot be empty");
+                return;
+            }
+            if (user1.Text.Split(' ').Length > 1)
+            {
+                MessageBox.Show("Name cannot contain spaces");
+                return;
+            }
             // Send a login request
             var signupMessage = new
             {

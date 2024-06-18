@@ -7,6 +7,7 @@
 class LoginRequestHandler : public IRequestHandler
 {
 public:
+	//constructor
 	LoginRequestHandler(RequestHandleFactory& factory);
 
 	// checks if the request is relevant

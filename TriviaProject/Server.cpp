@@ -1,6 +1,6 @@
 #include "Server.h"
 
-Server::Server() : m_database(new SqliteDatabase()), m_handleFactory(new RequestHandleFactory(LoginManager(m_database), m_database, StatisticsManager(m_database))), communicator(*m_handleFactory)
+Server::Server() : m_database(new SqliteDatabase()), m_handleFactory(new RequestHandleFactory(LoginManager(m_database), m_database, StatisticsManager(m_database), GameManager(m_database))), communicator(*m_handleFactory)
 {
 	m_database->openDatabase();
 }

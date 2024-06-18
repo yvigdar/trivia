@@ -40,9 +40,9 @@ namespace GUI
                 "Number of total answers",
                 $"{stats[2]}",
                 "Number of player games",
-                $"{stats[3]}",
+                $"{stats[4]}",
                 "Score",
-                $"{stats[4]}"
+                $"{stats[3]}"
             };
             InitializeComponent();
             

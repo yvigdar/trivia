@@ -5,7 +5,9 @@
 class Server
 {
 public:
+	//constructor
 	Server();
+	//destructor
 	~Server();
 
 	// this will initialize the server for listening for new users and for user input
